@@ -1,0 +1,151 @@
+{
+  "policy_no": "SYN-HOSP-001",
+  "sum_insured": {
+    "value": "5,00,000",
+    "quote": "The Sum Insured is Rs. 5,00,000 per policy year."
+  },
+  "clauses": [
+    {
+      "clause_no": "1.1",
+      "text": "This is a synthetic policy created for software testing. It is not a real insurance product."
+    },
+    {
+      "clause_no": "1.2",
+      "text": "The Sum Insured is Rs. 5,00,000 per policy year."
+    },
+    {
+      "clause_no": "2.1",
+      "text": "The policy covers medically necessary inpatient treatment, including appendectomy, when the patient is admitted for at least 24 hours."
+    },
+    {
+      "clause_no": "3.1",
+      "text": "Room rent is payable up to 1% of the Sum Insured per day. A charge exactly equal to this limit is payable."
+    },
+    {
+      "clause_no": "3.2",
+      "text": "Nursing charges are payable at actuals and do not count towards the room rent limit."
+    },
+    {
+      "clause_no": "4.1",
+      "text": "Fees of the surgeon, anaesthetist and assistant surgeon are payable at actuals."
+    },
+    {
+      "clause_no": "4.2",
+      "text": "Surgical consumables used during the operation, such as sutures, sterile gloves and dressings, are payable."
+    },
+    {
+      "clause_no": "5.1",
+      "text": "Operation theatre charges are payable only if the operation notes are submitted with the claim."
+    },
+    {
+      "clause_no": "5.2",
+      "text": "Histopathology charges are payable only if the histopathology report is submitted with the claim."
+    },
+    {
+      "clause_no": "5.3",
+      "text": "Imaging charges, such as ultrasound or CT, are payable only if the imaging report is submitted with the claim."
+    },
+    {
+      "clause_no": "5.4",
+      "text": "Laboratory charges are payable only if the laboratory report is submitted with the claim."
+    },
+    {
+      "clause_no": "6.1",
+      "text": "Toiletries and personal hygiene products are not payable."
+    },
+    {
+      "clause_no": "6.2",
+      "text": "Food and beverages supplied to visitors or attendants are not payable. Patient diet ordered by the hospital is payable."
+    },
+    {
+      "clause_no": "6.3",
+      "text": "Telephone, television and laundry charges are not payable."
+    },
+    {
+      "clause_no": "6.4",
+      "text": "Registration, file and other administrative charges are not payable."
+    },
+    {
+      "clause_no": "7.1",
+      "text": "Every billed service must be dated within the period from admission to discharge, both days included."
+    },
+    {
+      "clause_no": "7.2",
+      "text": "The amount of each bill line must equal quantity multiplied by unit price, and the bill total must equal the sum of all line amounts."
+    }
+  ],
+  "room_rent_limit": {
+    "clause_no": "3.1",
+    "quote": "Room rent is payable up to 1% of the Sum Insured per day.",
+    "amount_per_day": null,
+    "percent_of_sum_insured": "1"
+  },
+  "required_documents": [
+    {
+      "clause_no": "5.1",
+      "quote": "Operation theatre charges are payable only if the operation notes are submitted with the claim.",
+      "category": "operation_theatre",
+      "document": "operation_notes"
+    },
+    {
+      "clause_no": "5.2",
+      "quote": "Histopathology charges are payable only if the histopathology report is submitted with the claim.",
+      "category": "histopathology",
+      "document": "histopathology_report"
+    },
+    {
+      "clause_no": "5.3",
+      "quote": "Imaging charges, such as ultrasound or CT, are payable only if the imaging report is submitted with the claim.",
+      "category": "imaging",
+      "document": "imaging_report"
+    },
+    {
+      "clause_no": "5.4",
+      "quote": "Laboratory charges are payable only if the laboratory report is submitted with the claim.",
+      "category": "lab",
+      "document": "lab_report"
+    }
+  ],
+  "exclusions": [
+    {
+      "clause_no": "6.1",
+      "item": "Toiletries and personal hygiene products",
+      "quote": "Toiletries and personal hygiene products are not payable."
+    },
+    {
+      "clause_no": "6.2",
+      "item": "Food and beverages for visitors or attendants",
+      "quote": "Food and beverages supplied to visitors or attendants are not payable."
+    },
+    {
+      "clause_no": "6.3",
+      "item": "Telephone charges",
+      "quote": "Telephone, television and laundry charges are not payable."
+    },
+    {
+      "clause_no": "6.3",
+      "item": "Television charges",
+      "quote": "Telephone, television and laundry charges are not payable."
+    },
+    {
+      "clause_no": "6.3",
+      "item": "Laundry charges",
+      "quote": "Telephone, television and laundry charges are not payable."
+    },
+    {
+      "clause_no": "6.4",
+      "item": "Registration charges",
+      "quote": "Registration, file and other administrative charges are not payable."
+    },
+    {
+      "clause_no": "6.4",
+      "item": "File charges",
+      "quote": "Registration, file and other administrative charges are not payable."
+    },
+    {
+      "clause_no": "6.4",
+      "item": "Other administrative charges",
+      "quote": "Registration, file and other administrative charges are not payable."
+    }
+  ]
+}
