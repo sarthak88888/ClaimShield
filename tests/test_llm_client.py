@@ -125,6 +125,10 @@ def test_gemini_request_and_token_count(monkeypatch):
     ("error", "expected"),
     [
         (errors.APIError(429, {"error": {"message": "quota"}}), RetryableError),
+        (
+            errors.APIError(429, {"error": {"message": "requests per day limit"}}),
+            LLMError,
+        ),
         (errors.APIError(503, {"error": {"message": "busy"}}), RetryableError),
         (httpx2.ReadTimeout("slow"), RetryableError),
         (errors.APIError(400, {"error": {"message": "bad schema"}}), LLMError),

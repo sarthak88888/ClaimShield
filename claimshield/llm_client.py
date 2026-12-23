@@ -79,6 +79,8 @@ def _call_gemini(prompt: str, schema: dict, model: str) -> tuple[str, dict]:
             model=model, contents=prompt, config=config
         )
     except errors.APIError as exc:
+        if exc.code == 429 and "per day" in (exc.message or "").lower():
+            raise LLMError("Daily Gemini quota is used up. Resume after it resets.") from exc
         if exc.code in (408, 429) or exc.code >= 500:
             raise RetryableError(f"{exc.code}: {exc.message}") from exc
         raise LLMError(f"Gemini rejected the request: {exc}") from exc
