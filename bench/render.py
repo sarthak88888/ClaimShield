@@ -2,11 +2,12 @@
 
 import textwrap
 from datetime import date
-from decimal import Decimal
 from pathlib import Path
 
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen.canvas import Canvas
+
+from claimshield.money import inr
 
 FOOTER = "SYNTHETIC TEST DOCUMENT - NOT A REAL PATIENT, HOSPITAL OR INSURER"
 LEFT, RIGHT, TOP = 45, 550, 790
@@ -49,18 +50,6 @@ LAYOUTS = {
         ],
     },
 }
-
-
-def inr(value: Decimal | int) -> str:
-    """123456 -> '1,23,456.00' (Indian digit grouping)."""
-    whole, paise = f"{abs(Decimal(value)):.2f}".split(".")
-    head, tail = whole[:-3], whole[-3:]
-    groups = []
-    while head:
-        groups.insert(0, head[-2:])
-        head = head[:-2]
-    sign = "-" if value < 0 else ""
-    return sign + ",".join([*groups, tail]) + "." + paise
 
 
 def fmt_date(day: date, layout: str) -> str:
