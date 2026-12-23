@@ -3,6 +3,7 @@ from collections import Counter
 from decimal import Decimal
 
 import pytest
+from label_check import problems
 
 from bench import render
 from bench.generate import dev_claims, truth, write_dev_set
@@ -21,39 +22,6 @@ def dev_set(tmp_path_factory):
     return folder, write_dev_set(folder)
 
 
-def problems(bill, summary, documents):
-    """An independent check of the labels, written without the generator's logic."""
-    found = set()
-    start, end = bill.admission_date.value, bill.discharge_date.value
-    needed = {
-        "operation_theatre": "operation_notes",
-        "histopathology": "histopathology_report",
-        "imaging": "imaging_report",
-        "lab": "lab_report",
-    }
-    for line in bill.lines:
-        target = f"bill.line.{line.line_no}"
-        if line.quantity * line.unit_price != line.amount:
-            found.add(("amount_mismatch", target))
-        if not start <= line.service_date <= end:
-            found.add(("date_conflict", target))
-        if line.category == "room" and line.unit_price > Decimal("5000"):
-            found.add(("room_rent_limit", target))
-        if line.category in needed and needed[line.category] not in documents:
-            found.add(("missing_document", target))
-        if any(word in line.description.lower() for word in EXCLUDED_WORDS):
-            found.add(("excluded_item", target))
-    if sum(line.amount for line in bill.lines) != bill.total.value:
-        found.add(("amount_mismatch", "bill.total"))
-    if summary.admission_date.value != start:
-        found.add(("date_conflict", "bill.admission_date"))
-    if summary.discharge_date.value != end:
-        found.add(("date_conflict", "bill.discharge_date"))
-    if not start <= summary.procedure_date.value <= end:
-        found.add(("date_conflict", "summary.procedure_date"))
-    return found
-
-
 def test_set_has_the_agreed_mix():
     labels = [claim["label"] for claim in dev_claims()]
     assert Counter(len(label.errors) for label in labels) == {1: 20, 2: 4, 0: 6}
@@ -68,6 +36,7 @@ def test_every_claim_contains_exactly_its_labelled_errors():
             Bill.model_validate(data["bill"]),
             DischargeSummary.model_validate(data["discharge_summary"]),
             claim["documents"],
+            EXCLUDED_WORDS,
         )
         labelled = {(e.error_type.value, e.target) for e in claim["label"].errors}
         assert actual == labelled, claim["claim_id"]

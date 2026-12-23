@@ -1,0 +1,172 @@
+{
+  "label": {
+    "claim_id": "held-001",
+    "split": "held_out",
+    "seed": 777002,
+    "errors": [
+      {
+        "error_type": "missing_document",
+        "target": "bill.line.1",
+        "note": "lab"
+      }
+    ]
+  },
+  "patient": {
+    "name": "Tara Exampleson",
+    "id": "MR42121",
+    "phone": "0000048572"
+  },
+  "bill": {
+    "bill_no": "HX/9317/2025",
+    "admission_date": {
+      "value": "2025-06-05",
+      "quote": "DOA: 5 Jun 2025"
+    },
+    "discharge_date": {
+      "value": "2025-06-11",
+      "quote": "DOD: 11 Jun 2025"
+    },
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Liver and kidney function panel",
+        "category": "lab",
+        "service_date": "2025-06-05",
+        "quantity": "1",
+        "unit_price": "1100",
+        "amount": "1100",
+        "quote": "5 Jun 2025 1 Liver and kidney function panel 1,100.00 1 1,100.00"
+      },
+      {
+        "line_no": 2,
+        "description": "Chest X-ray",
+        "category": "imaging",
+        "service_date": "2025-06-05",
+        "quantity": "1",
+        "unit_price": "1750",
+        "amount": "1750",
+        "quote": "5 Jun 2025 2 Chest X-ray 1,750.00 1 1,750.00"
+      },
+      {
+        "line_no": 3,
+        "description": "Operating surgeon charges",
+        "category": "professional_fee",
+        "service_date": "2025-06-06",
+        "quantity": "1",
+        "unit_price": "28500",
+        "amount": "28500",
+        "quote": "6 Jun 2025 3 Operating surgeon charges 28,500.00 1 28,500.00"
+      },
+      {
+        "line_no": 4,
+        "description": "Anaesthesia professional charges",
+        "category": "professional_fee",
+        "service_date": "2025-06-06",
+        "quantity": "1",
+        "unit_price": "7600",
+        "amount": "7600",
+        "quote": "6 Jun 2025 4 Anaesthesia professional charges 7,600.00 1 7,600.00"
+      },
+      {
+        "line_no": 5,
+        "description": "Theatre usage - appendix surgery",
+        "category": "operation_theatre",
+        "service_date": "2025-06-06",
+        "quantity": "1",
+        "unit_price": "13800",
+        "amount": "13800",
+        "quote": "6 Jun 2025 5 Theatre usage - appendix surgery 13,800.00 1 13,800.00"
+      },
+      {
+        "line_no": 6,
+        "description": "Suture packs",
+        "category": "consumable",
+        "service_date": "2025-06-06",
+        "quantity": "4",
+        "unit_price": "310",
+        "amount": "1240",
+        "quote": "6 Jun 2025 6 Suture packs 1,240.00 4 310.00"
+      },
+      {
+        "line_no": 7,
+        "description": "Private cabin",
+        "category": "room",
+        "service_date": "2025-06-05",
+        "quantity": "6",
+        "unit_price": "5000",
+        "amount": "30000",
+        "quote": "5 Jun 2025 7 Private cabin 30,000.00 6 5,000.00"
+      },
+      {
+        "line_no": 8,
+        "description": "Nursing care",
+        "category": "nursing",
+        "service_date": "2025-06-05",
+        "quantity": "6",
+        "unit_price": "725",
+        "amount": "4350",
+        "quote": "5 Jun 2025 8 Nursing care 4,350.00 6 725.00"
+      },
+      {
+        "line_no": 9,
+        "description": "Biopsy examination of appendix",
+        "category": "histopathology",
+        "service_date": "2025-06-06",
+        "quantity": "1",
+        "unit_price": "1350",
+        "amount": "1350",
+        "quote": "6 Jun 2025 9 Biopsy examination of appendix 1,350.00 1 1,350.00"
+      },
+      {
+        "line_no": 10,
+        "description": "Serum electrolytes",
+        "category": "lab",
+        "service_date": "2025-06-06",
+        "quantity": "2",
+        "unit_price": "540",
+        "amount": "1080",
+        "quote": "6 Jun 2025 10 Serum electrolytes 1,080.00 2 540.00"
+      },
+      {
+        "line_no": 11,
+        "description": "Injectable antibiotics",
+        "category": "pharmacy",
+        "service_date": "2025-06-06",
+        "quantity": "6",
+        "unit_price": "212",
+        "amount": "1272",
+        "quote": "6 Jun 2025 11 Injectable antibiotics 1,272.00 6 212.00"
+      },
+      {
+        "line_no": 12,
+        "description": "Therapeutic diet as advised by dietician",
+        "category": "other",
+        "service_date": "2025-06-05",
+        "quantity": "6",
+        "unit_price": "275",
+        "amount": "1650",
+        "quote": "5 Jun 2025 12 Therapeutic diet as advised by dietician 1,650.00 6 275.00"
+      }
+    ],
+    "total": {
+      "value": "93692",
+      "quote": "Bill Total (Rs.): 93,692.00"
+    }
+  },
+  "discharge_summary": {
+    "diagnosis": "acute appendicitis",
+    "procedure": "appendectomy",
+    "admission_date": {
+      "value": "2025-06-05",
+      "quote": "was admitted on 5 Jun 2025"
+    },
+    "discharge_date": {
+      "value": "2025-06-11",
+      "quote": "was discharged on 11 Jun 2025"
+    },
+    "procedure_date": {
+      "value": "2025-06-06",
+      "quote": "was performed on 6 Jun 2025"
+    }
+  }
+}
