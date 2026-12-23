@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "ExclusionFindings",
+  "created": "2026-12-23T04:44:47+00:00",
+  "tokens": {
+    "input": 939,
+    "output": 419
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"line_no\": 4,\n      \"clause_no\": \"6.3\",\n      \"reason\": \"Laundry charges are not payable under this policy.\"\n    }\n  ]\n}"
+}

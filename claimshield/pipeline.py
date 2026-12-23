@@ -1,0 +1,45 @@
+"""Runs every check on one claim. It reports flags; it never approves or rejects."""
+
+from pathlib import Path
+
+from pydantic import BaseModel
+
+from claimshield.exclusions import check_exclusions
+from claimshield.extract import ClaimDocuments, ClaimInput, extract_claim
+from claimshield.pdf_text import extract_text
+from claimshield.policy import POLICY_PATH, interpret_policy
+from claimshield.rules import run_rules
+from claimshield.schemas import DocumentType, Flag, Policy
+from claimshield.verify import verify_flag
+
+POLICY_PDF = POLICY_PATH.with_suffix(".pdf")
+
+
+class ClaimReport(BaseModel):
+    claim_id: str
+    documents: ClaimDocuments
+    policy: Policy
+    flags: list[Flag]
+
+
+def analyse(claim: ClaimInput, policy_pdf: Path | bytes = POLICY_PDF) -> ClaimReport:
+    """Any LLM failure raises LLMError: a half-checked claim must not look clean."""
+    policy_text = extract_text(policy_pdf)
+    policy = interpret_policy(policy_text)
+    documents = extract_claim(claim)
+    flags = [
+        *run_rules(
+            documents.bill,
+            documents.discharge_summary,
+            policy,
+            claim.documents_received,
+        ),
+        *check_exclusions(documents.bill, policy),
+    ]
+    texts = {**claim.texts, DocumentType.POLICY: policy_text}
+    return ClaimReport(
+        claim_id=claim.claim_id,
+        documents=documents,
+        policy=policy,
+        flags=[verify_flag(flag, texts) for flag in flags],
+    )
