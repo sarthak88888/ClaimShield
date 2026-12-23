@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-23T07:20:02+00:00",
+  "tokens": {
+    "input": 2303,
+    "output": 1824
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"error_type\": \"amount_mismatch\",\n      \"location\": \"bill_total\",\n      \"line_no\": null,\n      \"clause_no\": \"7.2\",\n      \"problem\": \"The bill total of Rs. 93,300.00 does not equal the sum of the line amounts, which is Rs. 94,200.00.\",\n      \"fix_action\": \"Recalculate the bill total and update it to Rs. 94,200.00.\",\n      \"quotes\": [\n        {\n          \"document\": \"bill\",\n          \"text\": \"Total Payable: Rs. 93,300.00\"\n        },\n        {\n          \"document\": \"policy\",\n          \"text\": \"7.2 The amount of each bill line must equal quantity multiplied by unit price, and the bill total must equal the sum of all line amounts.\"\n        }\n      ]\n    },\n    {\n      \"error_type\": \"room_rent_limit\",\n      \"location\": \"bill_line\",\n      \"line_no\": 1,\n      \"clause_no\": \"3.1\",\n      \"problem\": \"The ward bed charge of Rs. 7,000.00 per day exceeds the policy room rent limit of Rs. 5,000.00 per day (1% of Rs. 5,00,000).\",\n      \"fix_action\": \"Restrict the room rent claim to the policy limit of Rs. 5,000.00 per day or adjust the bill accordingly.\",\n      \"quotes\": [\n        {\n          \"document\": \"bill\",\n          \"text\": \"1 Ward bed charges 07-Jul-2026 7,000.00 3 21,000.00\"\n        },\n        {\n          \"document\": \"policy\",\n          \"text\": \"1.2 The Sum Insured is Rs. 5,00,000 per policy year.\"\n        },\n        {\n          \"document\": \"policy\",\n          \"text\": \"3.1 Room rent is payable up to 1% of the Sum Insured per day. A charge exactly equal to this limit is payable.\"\n        }\n      ]\n    }\n  ]\n}"
+}

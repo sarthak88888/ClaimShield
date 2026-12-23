@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-23T07:19:48+00:00",
+  "tokens": {
+    "input": 2315,
+    "output": 1576
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"error_type\": \"missing_document\",\n      \"location\": \"bill_line\",\n      \"line_no\": 7,\n      \"clause_no\": \"5.3\",\n      \"problem\": \"Ultrasound abdomen is billed on line 7, but the required imaging report is not in the list of documents received.\",\n      \"fix_action\": \"Submit the imaging report for the ultrasound abdomen with the claim.\",\n      \"quotes\": [\n        {\n          \"document\": \"bill\",\n          \"text\": \"7 17/07/2026 Ultrasound abdomen 1 4,200.00 4,200.00\"\n        },\n        {\n          \"document\": \"policy\",\n          \"text\": \"5.3 Imaging charges, such as ultrasound or CT, are payable only if the imaging report is submitted with the claim.\"\n        }\n      ]\n    }\n  ]\n}"
+}

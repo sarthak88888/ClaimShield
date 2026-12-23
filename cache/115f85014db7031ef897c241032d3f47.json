@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-23T07:19:34+00:00",
+  "tokens": {
+    "input": 2304,
+    "output": 1447
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"error_type\": \"date_conflict\",\n      \"location\": \"summary_procedure_date\",\n      \"line_no\": null,\n      \"clause_no\": null,\n      \"problem\": \"The operation date (26-Feb-2026) in the discharge summary is after the discharge date (24-Feb-2026).\",\n      \"fix_action\": \"Verify the actual operation date and correct the discharge summary so the procedure date falls within the admission and discharge dates.\",\n      \"quotes\": [\n        {\n          \"document\": \"discharge_summary\",\n          \"text\": \"Admitted On: 19-Feb-2026 Discharged On: 24-Feb-2026\"\n        },\n        {\n          \"document\": \"discharge_summary\",\n          \"text\": \"Operated On: 26-Feb-2026\"\n        }\n      ]\n    }\n  ]\n}"
+}
