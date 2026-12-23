@@ -1,0 +1,162 @@
+{
+  "label": {
+    "claim_id": "dev-011",
+    "split": "dev",
+    "seed": 20261234,
+    "errors": [
+      {
+        "error_type": "date_conflict",
+        "target": "bill.admission_date",
+        "note": "summary says one day earlier"
+      }
+    ]
+  },
+  "patient": {
+    "name": "Meera Testwala",
+    "id": "PID-134856",
+    "phone": "+91 00000 96657"
+  },
+  "bill": {
+    "bill_no": "SYN-85133",
+    "admission_date": {
+      "value": "2026-10-28",
+      "quote": "Admission Date: 28/10/2026"
+    },
+    "discharge_date": {
+      "value": "2026-11-02",
+      "quote": "Discharge Date: 02/11/2026"
+    },
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Room rent - single room",
+        "category": "room",
+        "service_date": "2026-10-28",
+        "quantity": "5",
+        "unit_price": "3500",
+        "amount": "17500",
+        "quote": "1 28/10/2026 Room rent - single room 5 3,500.00 17,500.00"
+      },
+      {
+        "line_no": 2,
+        "description": "Nursing charges",
+        "category": "nursing",
+        "service_date": "2026-10-28",
+        "quantity": "5",
+        "unit_price": "950",
+        "amount": "4750",
+        "quote": "2 28/10/2026 Nursing charges 5 950.00 4,750.00"
+      },
+      {
+        "line_no": 3,
+        "description": "Surgeon fee - appendectomy",
+        "category": "professional_fee",
+        "service_date": "2026-10-28",
+        "quantity": "1",
+        "unit_price": "38500",
+        "amount": "38500",
+        "quote": "3 28/10/2026 Surgeon fee - appendectomy 1 38,500.00 38,500.00"
+      },
+      {
+        "line_no": 4,
+        "description": "Anaesthetist fee",
+        "category": "professional_fee",
+        "service_date": "2026-10-28",
+        "quantity": "1",
+        "unit_price": "8000",
+        "amount": "8000",
+        "quote": "4 28/10/2026 Anaesthetist fee 1 8,000.00 8,000.00"
+      },
+      {
+        "line_no": 5,
+        "description": "Operation theatre charges",
+        "category": "operation_theatre",
+        "service_date": "2026-10-28",
+        "quantity": "1",
+        "unit_price": "12000",
+        "amount": "12000",
+        "quote": "5 28/10/2026 Operation theatre charges 1 12,000.00 12,000.00"
+      },
+      {
+        "line_no": 6,
+        "description": "Histopathology - appendix specimen",
+        "category": "histopathology",
+        "service_date": "2026-10-28",
+        "quantity": "1",
+        "unit_price": "1850",
+        "amount": "1850",
+        "quote": "6 28/10/2026 Histopathology - appendix specimen 1 1,850.00 1,850.00"
+      },
+      {
+        "line_no": 7,
+        "description": "Ultrasound abdomen",
+        "category": "imaging",
+        "service_date": "2026-10-28",
+        "quantity": "1",
+        "unit_price": "4200",
+        "amount": "4200",
+        "quote": "7 28/10/2026 Ultrasound abdomen 1 4,200.00 4,200.00"
+      },
+      {
+        "line_no": 8,
+        "description": "Complete blood count",
+        "category": "lab",
+        "service_date": "2026-10-28",
+        "quantity": "2",
+        "unit_price": "350",
+        "amount": "700",
+        "quote": "8 28/10/2026 Complete blood count 2 350.00 700.00"
+      },
+      {
+        "line_no": 9,
+        "description": "Surgical dressings",
+        "category": "consumable",
+        "service_date": "2026-10-28",
+        "quantity": "3",
+        "unit_price": "1175",
+        "amount": "3525",
+        "quote": "9 28/10/2026 Surgical dressings 3 1,175.00 3,525.00"
+      },
+      {
+        "line_no": 10,
+        "description": "Patient diet (hospital ordered)",
+        "category": "other",
+        "service_date": "2026-10-28",
+        "quantity": "5",
+        "unit_price": "300",
+        "amount": "1500",
+        "quote": "10 28/10/2026 Patient diet (hospital ordered) 5 300.00 1,500.00"
+      },
+      {
+        "line_no": 11,
+        "description": "Medicines",
+        "category": "pharmacy",
+        "service_date": "2026-11-02",
+        "quantity": "1",
+        "unit_price": "2340",
+        "amount": "2340",
+        "quote": "11 02/11/2026 Medicines 1 2,340.00 2,340.00"
+      }
+    ],
+    "total": {
+      "value": "94865",
+      "quote": "Grand Total: Rs. 94,865.00"
+    }
+  },
+  "discharge_summary": {
+    "diagnosis": "Acute appendicitis",
+    "procedure": "Open appendectomy",
+    "admission_date": {
+      "value": "2026-10-27",
+      "quote": "Admission Date: 27/10/2026"
+    },
+    "discharge_date": {
+      "value": "2026-11-02",
+      "quote": "Discharge Date: 02/11/2026"
+    },
+    "procedure_date": {
+      "value": "2026-10-28",
+      "quote": "Date of Procedure: 28/10/2026"
+    }
+  }
+}

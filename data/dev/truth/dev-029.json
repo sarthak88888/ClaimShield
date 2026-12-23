@@ -1,0 +1,172 @@
+{
+  "label": {
+    "claim_id": "dev-029",
+    "split": "dev",
+    "seed": 20261252,
+    "errors": [
+      {
+        "error_type": "excluded_item",
+        "target": "bill.line.4",
+        "note": "Attendant meals"
+      }
+    ]
+  },
+  "patient": {
+    "name": "Asha Dummyal",
+    "id": "PID-655530",
+    "phone": "+91 00000 60686"
+  },
+  "bill": {
+    "bill_no": "SYN-40508",
+    "admission_date": {
+      "value": "2026-05-27",
+      "quote": "Admitted On: 27-May-2026"
+    },
+    "discharge_date": {
+      "value": "2026-05-30",
+      "quote": "Discharged On: 30-May-2026"
+    },
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Ward bed charges",
+        "category": "room",
+        "service_date": "2026-05-27",
+        "quantity": "3",
+        "unit_price": "4800",
+        "amount": "14400",
+        "quote": "1 Ward bed charges 27-May-2026 4,800.00 3 14,400.00"
+      },
+      {
+        "line_no": 2,
+        "description": "Nursing charges",
+        "category": "nursing",
+        "service_date": "2026-05-27",
+        "quantity": "3",
+        "unit_price": "600",
+        "amount": "1800",
+        "quote": "2 Nursing charges 27-May-2026 600.00 3 1,800.00"
+      },
+      {
+        "line_no": 3,
+        "description": "Surgeon fee - appendectomy",
+        "category": "professional_fee",
+        "service_date": "2026-05-28",
+        "quantity": "1",
+        "unit_price": "32000",
+        "amount": "32000",
+        "quote": "3 Surgeon fee - appendectomy 28-May-2026 32,000.00 1 32,000.00"
+      },
+      {
+        "line_no": 4,
+        "description": "Attendant meals",
+        "category": "other",
+        "service_date": "2026-05-27",
+        "quantity": "1",
+        "unit_price": "480",
+        "amount": "480",
+        "quote": "4 Attendant meals 27-May-2026 480.00 1 480.00"
+      },
+      {
+        "line_no": 5,
+        "description": "Anaesthetist fee",
+        "category": "professional_fee",
+        "service_date": "2026-05-28",
+        "quantity": "1",
+        "unit_price": "8000",
+        "amount": "8000",
+        "quote": "5 Anaesthetist fee 28-May-2026 8,000.00 1 8,000.00"
+      },
+      {
+        "line_no": 6,
+        "description": "Operation theatre charges",
+        "category": "operation_theatre",
+        "service_date": "2026-05-28",
+        "quantity": "1",
+        "unit_price": "12000",
+        "amount": "12000",
+        "quote": "6 Operation theatre charges 28-May-2026 12,000.00 1 12,000.00"
+      },
+      {
+        "line_no": 7,
+        "description": "Histopathology - appendix specimen",
+        "category": "histopathology",
+        "service_date": "2026-05-28",
+        "quantity": "1",
+        "unit_price": "1850",
+        "amount": "1850",
+        "quote": "7 Histopathology - appendix specimen 28-May-2026 1,850.00 1 1,850.00"
+      },
+      {
+        "line_no": 8,
+        "description": "CT abdomen",
+        "category": "imaging",
+        "service_date": "2026-05-27",
+        "quantity": "1",
+        "unit_price": "4200",
+        "amount": "4200",
+        "quote": "8 CT abdomen 27-May-2026 4,200.00 1 4,200.00"
+      },
+      {
+        "line_no": 9,
+        "description": "Complete blood count",
+        "category": "lab",
+        "service_date": "2026-05-27",
+        "quantity": "2",
+        "unit_price": "420",
+        "amount": "840",
+        "quote": "9 Complete blood count 27-May-2026 420.00 2 840.00"
+      },
+      {
+        "line_no": 10,
+        "description": "Surgical dressings",
+        "category": "consumable",
+        "service_date": "2026-05-28",
+        "quantity": "1",
+        "unit_price": "850",
+        "amount": "850",
+        "quote": "10 Surgical dressings 28-May-2026 850.00 1 850.00"
+      },
+      {
+        "line_no": 11,
+        "description": "Patient diet (hospital ordered)",
+        "category": "other",
+        "service_date": "2026-05-27",
+        "quantity": "3",
+        "unit_price": "300",
+        "amount": "900",
+        "quote": "11 Patient diet (hospital ordered) 27-May-2026 300.00 3 900.00"
+      },
+      {
+        "line_no": 12,
+        "description": "Medicines",
+        "category": "pharmacy",
+        "service_date": "2026-05-30",
+        "quantity": "1",
+        "unit_price": "3785",
+        "amount": "3785",
+        "quote": "12 Medicines 30-May-2026 3,785.00 1 3,785.00"
+      }
+    ],
+    "total": {
+      "value": "81105",
+      "quote": "Total Payable: Rs. 81,105.00"
+    }
+  },
+  "discharge_summary": {
+    "diagnosis": "Acute appendicitis",
+    "procedure": "Laparoscopic appendectomy",
+    "admission_date": {
+      "value": "2026-05-27",
+      "quote": "Admitted On: 27-May-2026"
+    },
+    "discharge_date": {
+      "value": "2026-05-30",
+      "quote": "Discharged On: 30-May-2026"
+    },
+    "procedure_date": {
+      "value": "2026-05-28",
+      "quote": "Operated On: 28-May-2026"
+    }
+  }
+}

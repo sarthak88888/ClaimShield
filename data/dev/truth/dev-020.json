@@ -1,0 +1,162 @@
+{
+  "label": {
+    "claim_id": "dev-020",
+    "split": "dev",
+    "seed": 20261243,
+    "errors": [
+      {
+        "error_type": "date_conflict",
+        "target": "bill.discharge_date",
+        "note": "summary says one day later"
+      }
+    ]
+  },
+  "patient": {
+    "name": "Kabir Fakeram",
+    "id": "PID-403954",
+    "phone": "+91 00000 58377"
+  },
+  "bill": {
+    "bill_no": "SYN-86947",
+    "admission_date": {
+      "value": "2026-10-03",
+      "quote": "Admitted On: 03-Oct-2026"
+    },
+    "discharge_date": {
+      "value": "2026-10-05",
+      "quote": "Discharged On: 05-Oct-2026"
+    },
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Ward bed charges",
+        "category": "room",
+        "service_date": "2026-10-03",
+        "quantity": "2",
+        "unit_price": "5000",
+        "amount": "10000",
+        "quote": "1 Ward bed charges 03-Oct-2026 5,000.00 2 10,000.00"
+      },
+      {
+        "line_no": 2,
+        "description": "Nursing charges",
+        "category": "nursing",
+        "service_date": "2026-10-03",
+        "quantity": "2",
+        "unit_price": "950",
+        "amount": "1900",
+        "quote": "2 Nursing charges 03-Oct-2026 950.00 2 1,900.00"
+      },
+      {
+        "line_no": 3,
+        "description": "Surgeon fee - appendectomy",
+        "category": "professional_fee",
+        "service_date": "2026-10-03",
+        "quantity": "1",
+        "unit_price": "38500",
+        "amount": "38500",
+        "quote": "3 Surgeon fee - appendectomy 03-Oct-2026 38,500.00 1 38,500.00"
+      },
+      {
+        "line_no": 4,
+        "description": "Anaesthetist fee",
+        "category": "professional_fee",
+        "service_date": "2026-10-03",
+        "quantity": "1",
+        "unit_price": "9500",
+        "amount": "9500",
+        "quote": "4 Anaesthetist fee 03-Oct-2026 9,500.00 1 9,500.00"
+      },
+      {
+        "line_no": 5,
+        "description": "OT charges",
+        "category": "operation_theatre",
+        "service_date": "2026-10-03",
+        "quantity": "1",
+        "unit_price": "15500",
+        "amount": "15500",
+        "quote": "5 OT charges 03-Oct-2026 15,500.00 1 15,500.00"
+      },
+      {
+        "line_no": 6,
+        "description": "Histopathology - appendix specimen",
+        "category": "histopathology",
+        "service_date": "2026-10-03",
+        "quantity": "1",
+        "unit_price": "1200",
+        "amount": "1200",
+        "quote": "6 Histopathology - appendix specimen 03-Oct-2026 1,200.00 1 1,200.00"
+      },
+      {
+        "line_no": 7,
+        "description": "CT abdomen",
+        "category": "imaging",
+        "service_date": "2026-10-03",
+        "quantity": "1",
+        "unit_price": "4200",
+        "amount": "4200",
+        "quote": "7 CT abdomen 03-Oct-2026 4,200.00 1 4,200.00"
+      },
+      {
+        "line_no": 8,
+        "description": "Complete blood count",
+        "category": "lab",
+        "service_date": "2026-10-03",
+        "quantity": "2",
+        "unit_price": "350",
+        "amount": "700",
+        "quote": "8 Complete blood count 03-Oct-2026 350.00 2 700.00"
+      },
+      {
+        "line_no": 9,
+        "description": "Sterile gloves and sutures",
+        "category": "consumable",
+        "service_date": "2026-10-03",
+        "quantity": "1",
+        "unit_price": "1175",
+        "amount": "1175",
+        "quote": "9 Sterile gloves and sutures 03-Oct-2026 1,175.00 1 1,175.00"
+      },
+      {
+        "line_no": 10,
+        "description": "Patient diet (hospital ordered)",
+        "category": "other",
+        "service_date": "2026-10-03",
+        "quantity": "2",
+        "unit_price": "300",
+        "amount": "600",
+        "quote": "10 Patient diet (hospital ordered) 03-Oct-2026 300.00 2 600.00"
+      },
+      {
+        "line_no": 11,
+        "description": "Medicines",
+        "category": "pharmacy",
+        "service_date": "2026-10-05",
+        "quantity": "1",
+        "unit_price": "3785",
+        "amount": "3785",
+        "quote": "11 Medicines 05-Oct-2026 3,785.00 1 3,785.00"
+      }
+    ],
+    "total": {
+      "value": "87060",
+      "quote": "Total Payable: Rs. 87,060.00"
+    }
+  },
+  "discharge_summary": {
+    "diagnosis": "Acute appendicitis",
+    "procedure": "Open appendectomy",
+    "admission_date": {
+      "value": "2026-10-03",
+      "quote": "Admitted On: 03-Oct-2026"
+    },
+    "discharge_date": {
+      "value": "2026-10-06",
+      "quote": "Discharged On: 06-Oct-2026"
+    },
+    "procedure_date": {
+      "value": "2026-10-03",
+      "quote": "Operated On: 03-Oct-2026"
+    }
+  }
+}

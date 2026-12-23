@@ -1,0 +1,177 @@
+{
+  "label": {
+    "claim_id": "dev-024",
+    "split": "dev",
+    "seed": 20261247,
+    "errors": [
+      {
+        "error_type": "missing_document",
+        "target": "bill.line.7",
+        "note": "imaging_report not received"
+      },
+      {
+        "error_type": "excluded_item",
+        "target": "bill.line.11",
+        "note": "Medical file charges"
+      }
+    ]
+  },
+  "patient": {
+    "name": "Asha Demoria",
+    "id": "PID-134436",
+    "phone": "+91 00000 48297"
+  },
+  "bill": {
+    "bill_no": "SYN-20287",
+    "admission_date": {
+      "value": "2026-03-14",
+      "quote": "Admission Date: 14/03/2026"
+    },
+    "discharge_date": {
+      "value": "2026-03-18",
+      "quote": "Discharge Date: 18/03/2026"
+    },
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Room rent - single room",
+        "category": "room",
+        "service_date": "2026-03-14",
+        "quantity": "4",
+        "unit_price": "3500",
+        "amount": "14000",
+        "quote": "1 14/03/2026 Room rent - single room 4 3,500.00 14,000.00"
+      },
+      {
+        "line_no": 2,
+        "description": "Nursing charges",
+        "category": "nursing",
+        "service_date": "2026-03-14",
+        "quantity": "4",
+        "unit_price": "800",
+        "amount": "3200",
+        "quote": "2 14/03/2026 Nursing charges 4 800.00 3,200.00"
+      },
+      {
+        "line_no": 3,
+        "description": "Surgeon fee - appendectomy",
+        "category": "professional_fee",
+        "service_date": "2026-03-15",
+        "quantity": "1",
+        "unit_price": "25000",
+        "amount": "25000",
+        "quote": "3 15/03/2026 Surgeon fee - appendectomy 1 25,000.00 25,000.00"
+      },
+      {
+        "line_no": 4,
+        "description": "Anaesthetist fee",
+        "category": "professional_fee",
+        "service_date": "2026-03-15",
+        "quantity": "1",
+        "unit_price": "9500",
+        "amount": "9500",
+        "quote": "4 15/03/2026 Anaesthetist fee 1 9,500.00 9,500.00"
+      },
+      {
+        "line_no": 5,
+        "description": "OT charges",
+        "category": "operation_theatre",
+        "service_date": "2026-03-15",
+        "quantity": "1",
+        "unit_price": "15500",
+        "amount": "15500",
+        "quote": "5 15/03/2026 OT charges 1 15,500.00 15,500.00"
+      },
+      {
+        "line_no": 6,
+        "description": "Histopathology - appendix specimen",
+        "category": "histopathology",
+        "service_date": "2026-03-15",
+        "quantity": "1",
+        "unit_price": "1850",
+        "amount": "1850",
+        "quote": "6 15/03/2026 Histopathology - appendix specimen 1 1,850.00 1,850.00"
+      },
+      {
+        "line_no": 7,
+        "description": "Ultrasound abdomen",
+        "category": "imaging",
+        "service_date": "2026-03-14",
+        "quantity": "1",
+        "unit_price": "4200",
+        "amount": "4200",
+        "quote": "7 14/03/2026 Ultrasound abdomen 1 4,200.00 4,200.00"
+      },
+      {
+        "line_no": 8,
+        "description": "Complete blood count",
+        "category": "lab",
+        "service_date": "2026-03-14",
+        "quantity": "2",
+        "unit_price": "420",
+        "amount": "840",
+        "quote": "8 14/03/2026 Complete blood count 2 420.00 840.00"
+      },
+      {
+        "line_no": 9,
+        "description": "Sterile gloves and sutures",
+        "category": "consumable",
+        "service_date": "2026-03-15",
+        "quantity": "1",
+        "unit_price": "850",
+        "amount": "850",
+        "quote": "9 15/03/2026 Sterile gloves and sutures 1 850.00 850.00"
+      },
+      {
+        "line_no": 10,
+        "description": "Patient diet (hospital ordered)",
+        "category": "other",
+        "service_date": "2026-03-14",
+        "quantity": "4",
+        "unit_price": "300",
+        "amount": "1200",
+        "quote": "10 14/03/2026 Patient diet (hospital ordered) 4 300.00 1,200.00"
+      },
+      {
+        "line_no": 11,
+        "description": "Medical file charges",
+        "category": "other",
+        "service_date": "2026-03-14",
+        "quantity": "1",
+        "unit_price": "480",
+        "amount": "480",
+        "quote": "11 14/03/2026 Medical file charges 1 480.00 480.00"
+      },
+      {
+        "line_no": 12,
+        "description": "Medicines",
+        "category": "pharmacy",
+        "service_date": "2026-03-18",
+        "quantity": "1",
+        "unit_price": "2340",
+        "amount": "2340",
+        "quote": "12 18/03/2026 Medicines 1 2,340.00 2,340.00"
+      }
+    ],
+    "total": {
+      "value": "78960",
+      "quote": "Grand Total: Rs. 78,960.00"
+    }
+  },
+  "discharge_summary": {
+    "diagnosis": "Acute appendicitis",
+    "procedure": "Laparoscopic appendectomy",
+    "admission_date": {
+      "value": "2026-03-14",
+      "quote": "Admission Date: 14/03/2026"
+    },
+    "discharge_date": {
+      "value": "2026-03-18",
+      "quote": "Discharge Date: 18/03/2026"
+    },
+    "procedure_date": {
+      "value": "2026-03-15",
+      "quote": "Date of Procedure: 15/03/2026"
+    }
+  }
+}

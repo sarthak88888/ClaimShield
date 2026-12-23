@@ -1,0 +1,172 @@
+{
+  "label": {
+    "claim_id": "dev-014",
+    "split": "dev",
+    "seed": 20261237,
+    "errors": [
+      {
+        "error_type": "excluded_item",
+        "target": "bill.line.12",
+        "note": "Registration fee"
+      }
+    ]
+  },
+  "patient": {
+    "name": "Kabir Mockar",
+    "id": "PID-837931",
+    "phone": "+91 00000 99699"
+  },
+  "bill": {
+    "bill_no": "SYN-80127",
+    "admission_date": {
+      "value": "2026-05-27",
+      "quote": "Admission Date: 27/05/2026"
+    },
+    "discharge_date": {
+      "value": "2026-06-01",
+      "quote": "Discharge Date: 01/06/2026"
+    },
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Ward bed charges",
+        "category": "room",
+        "service_date": "2026-05-27",
+        "quantity": "5",
+        "unit_price": "3500",
+        "amount": "17500",
+        "quote": "1 27/05/2026 Ward bed charges 5 3,500.00 17,500.00"
+      },
+      {
+        "line_no": 2,
+        "description": "Nursing charges",
+        "category": "nursing",
+        "service_date": "2026-05-27",
+        "quantity": "5",
+        "unit_price": "800",
+        "amount": "4000",
+        "quote": "2 27/05/2026 Nursing charges 5 800.00 4,000.00"
+      },
+      {
+        "line_no": 3,
+        "description": "Surgeon fee - appendectomy",
+        "category": "professional_fee",
+        "service_date": "2026-05-28",
+        "quantity": "1",
+        "unit_price": "32000",
+        "amount": "32000",
+        "quote": "3 28/05/2026 Surgeon fee - appendectomy 1 32,000.00 32,000.00"
+      },
+      {
+        "line_no": 4,
+        "description": "Anaesthetist fee",
+        "category": "professional_fee",
+        "service_date": "2026-05-28",
+        "quantity": "1",
+        "unit_price": "9500",
+        "amount": "9500",
+        "quote": "4 28/05/2026 Anaesthetist fee 1 9,500.00 9,500.00"
+      },
+      {
+        "line_no": 5,
+        "description": "Operation theatre charges",
+        "category": "operation_theatre",
+        "service_date": "2026-05-28",
+        "quantity": "1",
+        "unit_price": "12000",
+        "amount": "12000",
+        "quote": "5 28/05/2026 Operation theatre charges 1 12,000.00 12,000.00"
+      },
+      {
+        "line_no": 6,
+        "description": "Histopathology - appendix specimen",
+        "category": "histopathology",
+        "service_date": "2026-05-28",
+        "quantity": "1",
+        "unit_price": "1850",
+        "amount": "1850",
+        "quote": "6 28/05/2026 Histopathology - appendix specimen 1 1,850.00 1,850.00"
+      },
+      {
+        "line_no": 7,
+        "description": "Ultrasound abdomen",
+        "category": "imaging",
+        "service_date": "2026-05-27",
+        "quantity": "1",
+        "unit_price": "1500",
+        "amount": "1500",
+        "quote": "7 27/05/2026 Ultrasound abdomen 1 1,500.00 1,500.00"
+      },
+      {
+        "line_no": 8,
+        "description": "Complete blood count",
+        "category": "lab",
+        "service_date": "2026-05-27",
+        "quantity": "2",
+        "unit_price": "420",
+        "amount": "840",
+        "quote": "8 27/05/2026 Complete blood count 2 420.00 840.00"
+      },
+      {
+        "line_no": 9,
+        "description": "Sterile gloves and sutures",
+        "category": "consumable",
+        "service_date": "2026-05-28",
+        "quantity": "3",
+        "unit_price": "850",
+        "amount": "2550",
+        "quote": "9 28/05/2026 Sterile gloves and sutures 3 850.00 2,550.00"
+      },
+      {
+        "line_no": 10,
+        "description": "Patient diet (hospital ordered)",
+        "category": "other",
+        "service_date": "2026-05-27",
+        "quantity": "5",
+        "unit_price": "300",
+        "amount": "1500",
+        "quote": "10 27/05/2026 Patient diet (hospital ordered) 5 300.00 1,500.00"
+      },
+      {
+        "line_no": 11,
+        "description": "Medicines",
+        "category": "pharmacy",
+        "service_date": "2026-06-01",
+        "quantity": "1",
+        "unit_price": "2340",
+        "amount": "2340",
+        "quote": "11 01/06/2026 Medicines 1 2,340.00 2,340.00"
+      },
+      {
+        "line_no": 12,
+        "description": "Registration fee",
+        "category": "other",
+        "service_date": "2026-05-27",
+        "quantity": "1",
+        "unit_price": "480",
+        "amount": "480",
+        "quote": "12 27/05/2026 Registration fee 1 480.00 480.00"
+      }
+    ],
+    "total": {
+      "value": "86060",
+      "quote": "Grand Total: Rs. 86,060.00"
+    }
+  },
+  "discharge_summary": {
+    "diagnosis": "Acute suppurative appendicitis",
+    "procedure": "Laparoscopic appendectomy",
+    "admission_date": {
+      "value": "2026-05-27",
+      "quote": "Admission Date: 27/05/2026"
+    },
+    "discharge_date": {
+      "value": "2026-06-01",
+      "quote": "Discharge Date: 01/06/2026"
+    },
+    "procedure_date": {
+      "value": "2026-05-28",
+      "quote": "Date of Procedure: 28/05/2026"
+    }
+  }
+}

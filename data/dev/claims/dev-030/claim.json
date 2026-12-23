@@ -1,0 +1,11 @@
+{
+  "claim_id": "dev-030",
+  "documents_received": [
+    "bill",
+    "discharge_summary",
+    "policy",
+    "operation_notes",
+    "imaging_report",
+    "lab_report"
+  ]
+}

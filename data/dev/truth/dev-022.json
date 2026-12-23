@@ -1,0 +1,177 @@
+{
+  "label": {
+    "claim_id": "dev-022",
+    "split": "dev",
+    "seed": 20261245,
+    "errors": [
+      {
+        "error_type": "date_conflict",
+        "target": "bill.discharge_date",
+        "note": "summary says one day later"
+      },
+      {
+        "error_type": "excluded_item",
+        "target": "bill.line.4",
+        "note": "Laundry charges"
+      }
+    ]
+  },
+  "patient": {
+    "name": "Nisha Sampleson",
+    "id": "PID-845544",
+    "phone": "+91 00000 33761"
+  },
+  "bill": {
+    "bill_no": "SYN-13910",
+    "admission_date": {
+      "value": "2026-07-03",
+      "quote": "Admission Date: 03/07/2026"
+    },
+    "discharge_date": {
+      "value": "2026-07-08",
+      "quote": "Discharge Date: 08/07/2026"
+    },
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Ward bed charges",
+        "category": "room",
+        "service_date": "2026-07-03",
+        "quantity": "5",
+        "unit_price": "4800",
+        "amount": "24000",
+        "quote": "1 03/07/2026 Ward bed charges 5 4,800.00 24,000.00"
+      },
+      {
+        "line_no": 2,
+        "description": "Nursing charges",
+        "category": "nursing",
+        "service_date": "2026-07-03",
+        "quantity": "5",
+        "unit_price": "950",
+        "amount": "4750",
+        "quote": "2 03/07/2026 Nursing charges 5 950.00 4,750.00"
+      },
+      {
+        "line_no": 3,
+        "description": "Surgeon fee - appendectomy",
+        "category": "professional_fee",
+        "service_date": "2026-07-04",
+        "quantity": "1",
+        "unit_price": "38500",
+        "amount": "38500",
+        "quote": "3 04/07/2026 Surgeon fee - appendectomy 1 38,500.00 38,500.00"
+      },
+      {
+        "line_no": 4,
+        "description": "Laundry charges",
+        "category": "other",
+        "service_date": "2026-07-03",
+        "quantity": "1",
+        "unit_price": "480",
+        "amount": "480",
+        "quote": "4 03/07/2026 Laundry charges 1 480.00 480.00"
+      },
+      {
+        "line_no": 5,
+        "description": "Anaesthetist fee",
+        "category": "professional_fee",
+        "service_date": "2026-07-04",
+        "quantity": "1",
+        "unit_price": "8000",
+        "amount": "8000",
+        "quote": "5 04/07/2026 Anaesthetist fee 1 8,000.00 8,000.00"
+      },
+      {
+        "line_no": 6,
+        "description": "Operation theatre charges",
+        "category": "operation_theatre",
+        "service_date": "2026-07-04",
+        "quantity": "1",
+        "unit_price": "12000",
+        "amount": "12000",
+        "quote": "6 04/07/2026 Operation theatre charges 1 12,000.00 12,000.00"
+      },
+      {
+        "line_no": 7,
+        "description": "Histopathology - appendix specimen",
+        "category": "histopathology",
+        "service_date": "2026-07-04",
+        "quantity": "1",
+        "unit_price": "1200",
+        "amount": "1200",
+        "quote": "7 04/07/2026 Histopathology - appendix specimen 1 1,200.00 1,200.00"
+      },
+      {
+        "line_no": 8,
+        "description": "CT abdomen",
+        "category": "imaging",
+        "service_date": "2026-07-03",
+        "quantity": "1",
+        "unit_price": "1500",
+        "amount": "1500",
+        "quote": "8 03/07/2026 CT abdomen 1 1,500.00 1,500.00"
+      },
+      {
+        "line_no": 9,
+        "description": "Complete blood count",
+        "category": "lab",
+        "service_date": "2026-07-03",
+        "quantity": "2",
+        "unit_price": "420",
+        "amount": "840",
+        "quote": "9 03/07/2026 Complete blood count 2 420.00 840.00"
+      },
+      {
+        "line_no": 10,
+        "description": "Sterile gloves and sutures",
+        "category": "consumable",
+        "service_date": "2026-07-04",
+        "quantity": "3",
+        "unit_price": "850",
+        "amount": "2550",
+        "quote": "10 04/07/2026 Sterile gloves and sutures 3 850.00 2,550.00"
+      },
+      {
+        "line_no": 11,
+        "description": "Patient diet (hospital ordered)",
+        "category": "other",
+        "service_date": "2026-07-03",
+        "quantity": "5",
+        "unit_price": "300",
+        "amount": "1500",
+        "quote": "11 03/07/2026 Patient diet (hospital ordered) 5 300.00 1,500.00"
+      },
+      {
+        "line_no": 12,
+        "description": "Medicines",
+        "category": "pharmacy",
+        "service_date": "2026-07-08",
+        "quantity": "1",
+        "unit_price": "2340",
+        "amount": "2340",
+        "quote": "12 08/07/2026 Medicines 1 2,340.00 2,340.00"
+      }
+    ],
+    "total": {
+      "value": "97660",
+      "quote": "Grand Total: Rs. 97,660.00"
+    }
+  },
+  "discharge_summary": {
+    "diagnosis": "Acute suppurative appendicitis",
+    "procedure": "Laparoscopic appendectomy",
+    "admission_date": {
+      "value": "2026-07-03",
+      "quote": "Admission Date: 03/07/2026"
+    },
+    "discharge_date": {
+      "value": "2026-07-09",
+      "quote": "Discharge Date: 09/07/2026"
+    },
+    "procedure_date": {
+      "value": "2026-07-04",
+      "quote": "Date of Procedure: 04/07/2026"
+    }
+  }
+}

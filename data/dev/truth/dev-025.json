@@ -1,0 +1,156 @@
+{
+  "label": {
+    "claim_id": "dev-025",
+    "split": "dev",
+    "seed": 20261248,
+    "errors": []
+  },
+  "patient": {
+    "name": "Dev Fakeram",
+    "id": "PID-148768",
+    "phone": "+91 00000 13741"
+  },
+  "bill": {
+    "bill_no": "SYN-21461",
+    "admission_date": {
+      "value": "2026-02-05",
+      "quote": "Admission Date: 05/02/2026"
+    },
+    "discharge_date": {
+      "value": "2026-02-09",
+      "quote": "Discharge Date: 09/02/2026"
+    },
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Room rent - single room",
+        "category": "room",
+        "service_date": "2026-02-05",
+        "quantity": "4",
+        "unit_price": "4000",
+        "amount": "16000",
+        "quote": "1 05/02/2026 Room rent - single room 4 4,000.00 16,000.00"
+      },
+      {
+        "line_no": 2,
+        "description": "Nursing charges",
+        "category": "nursing",
+        "service_date": "2026-02-05",
+        "quantity": "4",
+        "unit_price": "800",
+        "amount": "3200",
+        "quote": "2 05/02/2026 Nursing charges 4 800.00 3,200.00"
+      },
+      {
+        "line_no": 3,
+        "description": "Surgeon fee - appendectomy",
+        "category": "professional_fee",
+        "service_date": "2026-02-05",
+        "quantity": "1",
+        "unit_price": "38500",
+        "amount": "38500",
+        "quote": "3 05/02/2026 Surgeon fee - appendectomy 1 38,500.00 38,500.00"
+      },
+      {
+        "line_no": 4,
+        "description": "Anaesthetist fee",
+        "category": "professional_fee",
+        "service_date": "2026-02-05",
+        "quantity": "1",
+        "unit_price": "8000",
+        "amount": "8000",
+        "quote": "4 05/02/2026 Anaesthetist fee 1 8,000.00 8,000.00"
+      },
+      {
+        "line_no": 5,
+        "description": "Operation theatre charges",
+        "category": "operation_theatre",
+        "service_date": "2026-02-05",
+        "quantity": "1",
+        "unit_price": "12000",
+        "amount": "12000",
+        "quote": "5 05/02/2026 Operation theatre charges 1 12,000.00 12,000.00"
+      },
+      {
+        "line_no": 6,
+        "description": "Histopathology - appendix specimen",
+        "category": "histopathology",
+        "service_date": "2026-02-05",
+        "quantity": "1",
+        "unit_price": "1850",
+        "amount": "1850",
+        "quote": "6 05/02/2026 Histopathology - appendix specimen 1 1,850.00 1,850.00"
+      },
+      {
+        "line_no": 7,
+        "description": "CT abdomen",
+        "category": "imaging",
+        "service_date": "2026-02-05",
+        "quantity": "1",
+        "unit_price": "4200",
+        "amount": "4200",
+        "quote": "7 05/02/2026 CT abdomen 1 4,200.00 4,200.00"
+      },
+      {
+        "line_no": 8,
+        "description": "Complete blood count",
+        "category": "lab",
+        "service_date": "2026-02-05",
+        "quantity": "2",
+        "unit_price": "420",
+        "amount": "840",
+        "quote": "8 05/02/2026 Complete blood count 2 420.00 840.00"
+      },
+      {
+        "line_no": 9,
+        "description": "Surgical dressings",
+        "category": "consumable",
+        "service_date": "2026-02-05",
+        "quantity": "1",
+        "unit_price": "1175",
+        "amount": "1175",
+        "quote": "9 05/02/2026 Surgical dressings 1 1,175.00 1,175.00"
+      },
+      {
+        "line_no": 10,
+        "description": "Patient diet (hospital ordered)",
+        "category": "other",
+        "service_date": "2026-02-05",
+        "quantity": "4",
+        "unit_price": "300",
+        "amount": "1200",
+        "quote": "10 05/02/2026 Patient diet (hospital ordered) 4 300.00 1,200.00"
+      },
+      {
+        "line_no": 11,
+        "description": "Medicines",
+        "category": "pharmacy",
+        "service_date": "2026-02-09",
+        "quantity": "1",
+        "unit_price": "2340",
+        "amount": "2340",
+        "quote": "11 09/02/2026 Medicines 1 2,340.00 2,340.00"
+      }
+    ],
+    "total": {
+      "value": "89305",
+      "quote": "Grand Total: Rs. 89,305.00"
+    }
+  },
+  "discharge_summary": {
+    "diagnosis": "Acute appendicitis",
+    "procedure": "Laparoscopic appendectomy",
+    "admission_date": {
+      "value": "2026-02-05",
+      "quote": "Admission Date: 05/02/2026"
+    },
+    "discharge_date": {
+      "value": "2026-02-09",
+      "quote": "Discharge Date: 09/02/2026"
+    },
+    "procedure_date": {
+      "value": "2026-02-05",
+      "quote": "Date of Procedure: 05/02/2026"
+    }
+  }
+}
