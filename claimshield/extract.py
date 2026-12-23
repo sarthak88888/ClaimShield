@@ -58,18 +58,30 @@ Bill line categories:
 """
 
 
-def load_claim(folder: Path) -> ClaimInput:
-    """Read a claim folder. Masking happens here, before anything else sees it."""
-    info = json.loads((folder / "claim.json").read_text(encoding="utf-8"))
+def make_claim(
+    claim_id: str,
+    bill: Path | bytes,
+    summary: Path | bytes,
+    documents_received: list[DocumentType],
+) -> ClaimInput:
+    """Extract and mask. Masking happens here, before anything else sees the text."""
     return ClaimInput(
-        claim_id=info["claim_id"],
+        claim_id=claim_id,
         texts={
-            DocumentType.BILL: mask(extract_text(folder / "bill.pdf")),
-            DocumentType.DISCHARGE_SUMMARY: mask(
-                extract_text(folder / "discharge_summary.pdf")
-            ),
+            DocumentType.BILL: mask(extract_text(bill)),
+            DocumentType.DISCHARGE_SUMMARY: mask(extract_text(summary)),
         },
-        documents_received=[DocumentType(d) for d in info["documents_received"]],
+        documents_received=documents_received,
+    )
+
+
+def load_claim(folder: Path) -> ClaimInput:
+    info = json.loads((folder / "claim.json").read_text(encoding="utf-8"))
+    return make_claim(
+        info["claim_id"],
+        folder / "bill.pdf",
+        folder / "discharge_summary.pdf",
+        [DocumentType(d) for d in info["documents_received"]],
     )
 
 

@@ -17,7 +17,8 @@ def squash(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def _page_rows(page: pymupdf.Page) -> list[str]:
+def page_rows(page: pymupdf.Page) -> list[tuple[str, pymupdf.Rect]]:
+    """Each printed row as (text, area on the page), top to bottom."""
     # Table cells come out as separate blocks, so rebuild rows from positions.
     words = sorted(page.get_text("words"), key=lambda w: (w[3], w[0]))
     rows: list[list[tuple]] = []
@@ -26,7 +27,14 @@ def _page_rows(page: pymupdf.Page) -> list[str]:
             rows[-1].append(word)
         else:
             rows.append([word])
-    return [" ".join(w[4] for w in sorted(row, key=lambda w: w[0])) for row in rows]
+    result = []
+    for row in rows:
+        row.sort(key=lambda w: w[0])
+        area = pymupdf.Rect(row[0][:4])
+        for word in row[1:]:
+            area |= pymupdf.Rect(word[:4])
+        result.append((" ".join(w[4] for w in row), area))
+    return result
 
 
 def extract_text(source: Path | bytes) -> str:
@@ -36,7 +44,7 @@ def extract_text(source: Path | bytes) -> str:
     else:
         document = pymupdf.open(source)
     with document:
-        text = "\n".join(row for page in document for row in _page_rows(page))
+        text = "\n".join(row for page in document for row, _ in page_rows(page))
     if not text.strip():
         raise NoTextError("no text layer found; scanned PDFs are not supported")
     return text

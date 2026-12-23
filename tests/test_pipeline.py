@@ -3,11 +3,12 @@ import pytest
 from bench import render
 from bench.generate import dev_claims, truth, write_dev_set
 from bench.score import Score
-from claimshield import exclusions, extract, pipeline, policy
+from claimshield import exclusions, extract, pipeline, policy, reviewer
 from claimshield.exclusions import ExclusionFindings, check_exclusions
 from claimshield.extract import ClaimDocuments, load_claim
 from claimshield.llm_client import LLMError
 from claimshield.policy import load_reference_policy
+from claimshield.reviewer import LocatedFindings
 from claimshield.schemas import Bill, Confidence
 
 
@@ -86,6 +87,9 @@ def perfect_llm(tmp_path, monkeypatch):
     monkeypatch.setattr(policy, "generate", lambda prompt, schema: reference)
     monkeypatch.setattr(extract, "generate", documents)
     monkeypatch.setattr(exclusions, "generate", excluded)
+    monkeypatch.setattr(
+        reviewer, "generate", lambda prompt, schema: LocatedFindings(findings=[])
+    )
 
     def run(claim):
         current["claim"] = claim

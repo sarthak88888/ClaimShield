@@ -8,6 +8,7 @@ from claimshield.exclusions import check_exclusions
 from claimshield.extract import ClaimDocuments, ClaimInput, extract_claim
 from claimshield.pdf_text import extract_text
 from claimshield.policy import POLICY_PATH, interpret_policy
+from claimshield.reviewer import review
 from claimshield.rules import run_rules
 from claimshield.schemas import DocumentType, Flag, Policy
 from claimshield.verify import verify_flag
@@ -22,7 +23,11 @@ class ClaimReport(BaseModel):
     flags: list[Flag]
 
 
-def analyse(claim: ClaimInput, policy_pdf: Path | bytes = POLICY_PDF) -> ClaimReport:
+def analyse(
+    claim: ClaimInput,
+    policy_pdf: Path | bytes = POLICY_PDF,
+    with_reviewer: bool = True,
+) -> ClaimReport:
     """Any LLM failure raises LLMError: a half-checked claim must not look clean."""
     policy_text = extract_text(policy_pdf)
     policy = interpret_policy(policy_text)
@@ -36,6 +41,8 @@ def analyse(claim: ClaimInput, policy_pdf: Path | bytes = POLICY_PDF) -> ClaimRe
         ),
         *check_exclusions(documents.bill, policy),
     ]
+    if with_reviewer:
+        flags += review(claim, policy_text, flags)
     texts = {**claim.texts, DocumentType.POLICY: policy_text}
     return ClaimReport(
         claim_id=claim.claim_id,

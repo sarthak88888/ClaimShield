@@ -1,7 +1,10 @@
 """Runs ClaimBench on the development set.
 
-    python -m bench.run dev-001 dev-003     (named claims)
-    python -m bench.run --all               (all 30)
+    python -m bench.run --system B dev-001 dev-003     (named claims)
+    python -m bench.run --system ABC --all             (full ablation)
+
+A: one LLM prompt does everything    B: extraction + rules + exclusion check
+C: B + insurer reviewer
 
 Cached answers cost nothing. If the quota runs out, run the same command again
 later: finished claims come from the cache.
@@ -10,12 +13,14 @@ later: finished claims come from the cache.
 import argparse
 import json
 
+from bench.baseline import run_baseline
 from bench.generate import DEV_DIR
 from bench.score import Score
 from claimshield.extract import load_claim
 from claimshield.llm_client import LLMError
-from claimshield.pipeline import analyse
-from claimshield.schemas import ClaimLabel
+from claimshield.pdf_text import extract_text
+from claimshield.pipeline import POLICY_PDF, analyse
+from claimshield.schemas import ClaimLabel, Flag
 
 
 def load_label(claim_id: str) -> ClaimLabel:
@@ -25,35 +30,53 @@ def load_label(claim_id: str) -> ClaimLabel:
     )
 
 
+def run_system(system: str, claim_id: str) -> list[Flag]:
+    claim = load_claim(DEV_DIR / "claims" / claim_id)
+    if system == "A":
+        return run_baseline(claim, extract_text(POLICY_PDF))
+    return analyse(claim, with_reviewer=system == "C").flags
+
+
+def run_benchmark(system: str, chosen: list[str]) -> bool:
+    """Print one system's results. Returns False if the run was cut short."""
+    print(f"=== System {system} ===")
+    score = Score()
+    for claim_id in chosen:
+        try:
+            flags = run_system(system, claim_id)
+        except LLMError as exc:
+            print(f"{claim_id}: STOPPED. {exc}")
+            break
+        score.add(load_label(claim_id), flags)
+        found = ", ".join(f"{f.error_type.value}@{f.target}" for f in flags)
+        print(f"{claim_id}: {found or 'no flags'}")
+
+    complete = score.claims == len(chosen)
+    note = "" if complete else "  ** PARTIAL RUN **"
+    print(f"\nSystem {system}, dev set, {score.claims} of {len(chosen)} claims{note}\n")
+    print(score.table())
+    if score.details:
+        print("\nEvery miss and false alarm:")
+        print("\n".join(score.details))
+    print()
+    return complete
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("claims", nargs="*")
+    parser.add_argument("--system", default="B", help="any of A, B, C, e.g. ABC")
     parser.add_argument("--all", action="store_true")
     args = parser.parse_args()
+    if not args.system or set(args.system) - set("ABC"):
+        parser.error("--system takes the letters A, B and C, for example ABC")
     known = sorted(path.stem for path in (DEV_DIR / "truth").glob("*.json"))
     chosen = known if args.all else args.claims
     unknown = set(chosen) - set(known)
     if not chosen or unknown:
         parser.error(f"unknown claims: {sorted(unknown)}" if unknown else "name a claim")
-
-    score = Score()
-    for claim_id in chosen:
-        try:
-            report = analyse(load_claim(DEV_DIR / "claims" / claim_id))
-        except LLMError as exc:
-            print(f"{claim_id}: STOPPED. {exc}\n")
-            break
-        score.add(load_label(claim_id), report.flags)
-        found = ", ".join(f"{f.error_type.value}@{f.target}" for f in report.flags)
-        print(f"{claim_id}: {found or 'no flags'}")
-
-    partial = "" if score.claims == len(chosen) else "  ** PARTIAL RUN **"
-    print(f"\nSystem B, dev set, {score.claims} of {len(chosen)} claims{partial}\n")
-    print(score.table())
-    if score.details:
-        print("\nEvery miss and false alarm:")
-        print("\n".join(score.details))
-    return 1 if partial else 0
+    results = [run_benchmark(system, chosen) for system in args.system]
+    return 0 if all(results) else 1
 
 
 if __name__ == "__main__":
