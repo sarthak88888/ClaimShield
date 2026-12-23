@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-23T07:16:49+00:00",
+  "tokens": {
+    "input": 2352,
+    "output": 1837
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"error_type\": \"date_conflict\",\n      \"location\": \"bill_discharge_date\",\n      \"line_no\": null,\n      \"clause_no\": null,\n      \"problem\": \"The discharge date on the bill (08/07/2026) does not match the discharge date on the discharge summary (09/07/2026).\",\n      \"fix_action\": \"Verify the actual discharge date and correct either the bill or the discharge summary so both documents match.\",\n      \"quotes\": [\n        {\n          \"document\": \"bill\",\n          \"text\": \"Discharge Date: 08/07/2026\"\n        },\n        {\n          \"document\": \"discharge_summary\",\n          \"text\": \"Discharge Date: 09/07/2026\"\n        }\n      ]\n    },\n    {\n      \"error_type\": \"excluded_item\",\n      \"location\": \"bill_line\",\n      \"line_no\": 4,\n      \"clause_no\": \"6.3\",\n      \"problem\": \"Laundry charges are billed on line 4, but they are excluded under the policy.\",\n      \"fix_action\": \"Remove the laundry charges from the claim or bill them directly to the patient.\",\n      \"quotes\": [\n        {\n          \"document\": \"bill\",\n          \"text\": \"4 03/07/2026 Laundry charges 1 480.00 480.00\"\n        },\n        {\n          \"document\": \"policy\",\n          \"text\": \"6.3 Telephone, television and laundry charges are not payable.\"\n        }\n      ]\n    }\n  ]\n}"
+}

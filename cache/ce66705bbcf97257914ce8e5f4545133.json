@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-23T07:16:33+00:00",
+  "tokens": {
+    "input": 2313,
+    "output": 1382
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"error_type\": \"amount_mismatch\",\n      \"location\": \"bill_line\",\n      \"line_no\": 8,\n      \"clause_no\": \"7.2\",\n      \"problem\": \"On line 8, Complete blood count has quantity 2 and rate 420.00, which equals 840.00, not the billed amount of 930.00.\",\n      \"fix_action\": \"Correct the amount on bill line 8 to 840.00 and update the bill grand total accordingly.\",\n      \"quotes\": [\n        {\n          \"document\": \"bill\",\n          \"text\": \"8 23/05/2026 Complete blood count 2 420.00 930.00\"\n        },\n        {\n          \"document\": \"policy\",\n          \"text\": \"7.2 The amount of each bill line must equal quantity multiplied by unit price, and the bill total must equal the sum of all line amounts.\"\n        }\n      ]\n    }\n  ]\n}"
+}

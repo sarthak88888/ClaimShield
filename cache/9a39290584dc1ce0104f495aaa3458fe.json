@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-23T07:15:37+00:00",
+  "tokens": {
+    "input": 2292,
+    "output": 1422
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"error_type\": \"missing_document\",\n      \"location\": \"bill_line\",\n      \"line_no\": 6,\n      \"clause_no\": \"5.2\",\n      \"problem\": \"Histopathology charges are billed on line 6, but the histopathology report was not submitted with the claim.\",\n      \"fix_action\": \"Obtain and submit the histopathology report for the appendix specimen.\",\n      \"quotes\": [\n        {\n          \"document\": \"policy\",\n          \"text\": \"5.2 Histopathology charges are payable only if the histopathology report is submitted with the claim.\"\n        },\n        {\n          \"document\": \"bill\",\n          \"text\": \"6 Histopathology - appendix specimen 26-Jul-2026 1,200.00 1 1,200.00\"\n        }\n      ]\n    }\n  ]\n}"
+}
