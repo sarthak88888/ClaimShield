@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-24T17:26:41+00:00",
+  "tokens": {
+    "input": 2300,
+    "output": 1562
+  },
+  "response": "{\"findings\": [{\"error_type\": \"missing_document\", \"location\": \"bill_line\", \"line_no\": 8, \"clause_no\": \"5.4\", \"problem\": \"The bill includes laboratory charges for a complete blood count, but the laboratory report is not in the list of documents received.\", \"fix_action\": \"Submit the laboratory report for the complete blood count.\", \"quotes\": [{\"document\": \"bill\", \"text\": \"8 Complete blood count 20-Feb-2026 350.00 2 700.00\"}, {\"document\": \"policy\", \"text\": \"5.4 Laboratory charges are payable only if the laboratory report is submitted with the claim.\"}]}]}"
+}

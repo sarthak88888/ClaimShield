@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-24T17:31:22+00:00",
+  "tokens": {
+    "input": 2302,
+    "output": 1568
+  },
+  "response": "{\"findings\": [{\"error_type\": \"room_rent_limit\", \"location\": \"bill_line\", \"line_no\": 1, \"clause_no\": \"3.1\", \"problem\": \"The room rent of Rs. 5,001.00 per day exceeds the policy limit of Rs. 5,000.00 per day (1% of the Rs. 5,00,000 Sum Insured).\", \"fix_action\": \"Revise the room rent rate to Rs. 5,000.00 per day or adjust the claimed amount to match the policy limit.\", \"quotes\": [{\"document\": \"bill\", \"text\": \"1 Room rent - single room 01-Nov-2026 5,001.00 2 10,002.00\"}, {\"document\": \"policy\", \"text\": \"1.2 The Sum Insured is Rs. 5,00,000 per policy year.\"}, {\"document\": \"policy\", \"text\": \"3.1 Room rent is payable up to 1% of the Sum Insured per day. A charge exactly equal to this limit is payable.\"}]}]}"
+}

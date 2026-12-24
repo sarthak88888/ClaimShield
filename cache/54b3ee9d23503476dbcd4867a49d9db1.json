@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-24T17:31:34+00:00",
+  "tokens": {
+    "input": 2302,
+    "output": 1427
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"error_type\": \"date_conflict\",\n      \"location\": \"bill_discharge_date\",\n      \"line_no\": null,\n      \"clause_no\": null,\n      \"problem\": \"The discharge date on the bill (05-Oct-2026) does not match the discharge date on the discharge summary (06-Oct-2026).\",\n      \"fix_action\": \"Verify the actual discharge date and correct either the bill or the discharge summary so both documents match.\",\n      \"quotes\": [\n        {\n          \"document\": \"bill\",\n          \"text\": \"Admitted On: 03-Oct-2026 Discharged On: 05-Oct-2026\"\n        },\n        {\n          \"document\": \"discharge_summary\",\n          \"text\": \"Admitted On: 03-Oct-2026 Discharged On: 06-Oct-2026\"\n        }\n      ]\n    }\n  ]\n}"
+}

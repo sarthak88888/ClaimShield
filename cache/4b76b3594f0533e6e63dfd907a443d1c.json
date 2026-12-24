@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-24T17:35:00+00:00",
+  "tokens": {
+    "input": 2330,
+    "output": 1553
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"error_type\": \"excluded_item\",\n      \"location\": \"bill_line\",\n      \"line_no\": 4,\n      \"clause_no\": \"6.2\",\n      \"problem\": \"Attendant meals are billed, but food and beverages supplied to attendants are not payable under the policy.\",\n      \"fix_action\": \"Remove the attendant meals charge from the bill.\",\n      \"quotes\": [\n        {\n          \"document\": \"bill\",\n          \"text\": \"4 Attendant meals 27-May-2026 480.00 1 480.00\"\n        },\n        {\n          \"document\": \"policy\",\n          \"text\": \"6.2 Food and beverages supplied to visitors or attendants are not payable.\"\n        }\n      ]\n    }\n  ]\n}"
+}

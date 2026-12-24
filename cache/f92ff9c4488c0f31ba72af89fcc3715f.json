@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-24T17:31:59+00:00",
+  "tokens": {
+    "input": 2345,
+    "output": 1653
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"error_type\": \"missing_document\",\n      \"location\": \"bill_line\",\n      \"line_no\": 7,\n      \"clause_no\": \"5.3\",\n      \"problem\": \"The bill includes an ultrasound abdomen charge, but the required imaging report is missing from the submitted documents.\",\n      \"fix_action\": \"Obtain and submit the imaging report for the ultrasound abdomen.\",\n      \"quotes\": [\n        {\n          \"document\": \"policy\",\n          \"text\": \"5.3 Imaging charges, such as ultrasound or CT, are payable only if the imaging report is submitted with the claim.\"\n        },\n        {\n          \"document\": \"bill\",\n          \"text\": \"7 14/03/2026 Ultrasound abdomen 1 4,200.00 4,200.00\"\n        }\n      ]\n    },\n    {\n      \"error_type\": \"excluded_item\",\n      \"location\": \"bill_line\",\n      \"line_no\": 11,\n      \"clause_no\": \"6.4\",\n      \"problem\": \"Medical file charges are billed, which are excluded under the policy.\",\n      \"fix_action\": \"Remove the medical file charges from the claim.\",\n      \"quotes\": [\n        {\n          \"document\": \"policy\",\n          \"text\": \"6.4 Registration, file and other administrative charges are not payable.\"\n        },\n        {\n          \"document\": \"bill\",\n          \"text\": \"11 14/03/2026 Medical file charges 1 480.00 480.00\"\n        }\n      ]\n    }\n  ]\n}"
+}

@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-24T17:32:38+00:00",
+  "tokens": {
+    "input": 2336,
+    "output": 1339
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"error_type\": \"excluded_item\",\n      \"location\": \"bill_line\",\n      \"line_no\": 11,\n      \"clause_no\": \"6.1\",\n      \"problem\": \"Toiletries kit on line 11 is not payable under policy clause 6.1.\",\n      \"fix_action\": \"Remove the toiletries kit charge from the claim or bill it directly to the patient.\",\n      \"quotes\": [\n        {\n          \"document\": \"bill\",\n          \"text\": \"11 Toiletries kit 08-Mar-2026 480.00 1 480.00\"\n        },\n        {\n          \"document\": \"policy\",\n          \"text\": \"6.1 Toiletries and personal hygiene products are not payable.\"\n        }\n      ]\n    }\n  ]\n}"
+}

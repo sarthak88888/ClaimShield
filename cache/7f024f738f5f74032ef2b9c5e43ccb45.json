@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-24T17:31:09+00:00",
+  "tokens": {
+    "input": 2300,
+    "output": 1437
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"error_type\": \"amount_mismatch\",\n      \"location\": \"bill_line\",\n      \"line_no\": 9,\n      \"clause_no\": \"7.2\",\n      \"problem\": \"On bill line 9, 3 units at 850.00 per unit equals 2,550.00, but the net amount is billed as 2,640.00.\",\n      \"fix_action\": \"Correct the net amount on line 9 to 2,550.00 and update the bill total accordingly.\",\n      \"quotes\": [\n        {\n          \"document\": \"bill\",\n          \"text\": \"9 Sterile gloves and sutures 08-Jun-2026 850.00 3 2,640.00\"\n        },\n        {\n          \"document\": \"policy\",\n          \"text\": \"7.2 The amount of each bill line must equal quantity multiplied by unit price, and the bill total must equal the sum of all line amounts.\"\n        }\n      ]\n    }\n  ]\n}"
+}

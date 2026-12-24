@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-24T17:26:01+00:00",
+  "tokens": {
+    "input": 2349,
+    "output": 1428
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"error_type\": \"excluded_item\",\n      \"location\": \"bill_line\",\n      \"line_no\": 8,\n      \"clause_no\": \"6.3\",\n      \"problem\": \"Television charges are billed on line 8, but television charges are not payable under the policy.\",\n      \"fix_action\": \"Remove the television charges from the bill or collect them directly from the patient.\",\n      \"quotes\": [\n        {\n          \"document\": \"bill\",\n          \"text\": \"8 12/01/2026 Television charges 1 480.00 480.00\"\n        },\n        {\n          \"document\": \"policy\",\n          \"text\": \"6.3 Telephone, television and laundry charges are not payable.\"\n        }\n      ]\n    }\n  ]\n}"
+}

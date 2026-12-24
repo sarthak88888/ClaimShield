@@ -1,0 +1,67 @@
+{
+  "saved": "2026-12-24T17:35:12+00:00",
+  "claims": 30,
+  "clean_claims": 6,
+  "clean_claims_flagged": 0,
+  "flags_for_human_review": 0,
+  "per_type": {
+    "amount_mismatch": {
+      "caught": 5,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "date_conflict": {
+      "caught": 6,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "excluded_item": {
+      "caught": 6,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "missing_document": {
+      "caught": 6,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "room_rent_limit": {
+      "caught": 5,
+      "missed": 0,
+      "false_alarms": 0
+    }
+  },
+  "misses_and_false_alarms": [],
+  "flags": {
+    "dev-001": "missing_document@bill.line.6",
+    "dev-002": "date_conflict@summary.procedure_date",
+    "dev-003": "no flags",
+    "dev-004": "room_rent_limit@bill.line.1",
+    "dev-005": "missing_document@bill.line.7",
+    "dev-006": "amount_mismatch@bill.total, room_rent_limit@bill.line.1",
+    "dev-007": "date_conflict@bill.line.7",
+    "dev-008": "amount_mismatch@bill.line.8",
+    "dev-009": "missing_document@bill.line.5",
+    "dev-010": "excluded_item@bill.line.8",
+    "dev-011": "date_conflict@bill.admission_date",
+    "dev-012": "room_rent_limit@bill.line.1",
+    "dev-013": "missing_document@bill.line.8",
+    "dev-014": "excluded_item@bill.line.12",
+    "dev-015": "room_rent_limit@bill.line.1",
+    "dev-016": "amount_mismatch@bill.line.9",
+    "dev-017": "no flags",
+    "dev-018": "room_rent_limit@bill.line.1",
+    "dev-019": "no flags",
+    "dev-020": "date_conflict@bill.discharge_date",
+    "dev-021": "no flags",
+    "dev-022": "date_conflict@bill.discharge_date, excluded_item@bill.line.4",
+    "dev-023": "amount_mismatch@bill.total",
+    "dev-024": "excluded_item@bill.line.11, missing_document@bill.line.7",
+    "dev-025": "no flags",
+    "dev-026": "amount_mismatch@bill.total",
+    "dev-027": "no flags",
+    "dev-028": "excluded_item@bill.line.11",
+    "dev-029": "excluded_item@bill.line.4",
+    "dev-030": "date_conflict@bill.line.11, missing_document@bill.line.6"
+  }
+}

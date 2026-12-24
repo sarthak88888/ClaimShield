@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-24T17:26:14+00:00",
+  "tokens": {
+    "input": 2316,
+    "output": 1274
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"error_type\": \"date_conflict\",\n      \"location\": \"bill_admission_date\",\n      \"line_no\": null,\n      \"clause_no\": null,\n      \"problem\": \"The admission date on the bill (28/10/2026) does not match the admission date on the discharge summary (27/10/2026).\",\n      \"fix_action\": \"Verify the correct admission date and update either the bill or the discharge summary so both documents match.\",\n      \"quotes\": [\n        {\n          \"document\": \"bill\",\n          \"text\": \"Admission Date: 28/10/2026 Discharge Date: 02/11/2026\"\n        },\n        {\n          \"document\": \"discharge_summary\",\n          \"text\": \"Admission Date: 27/10/2026 Discharge Date: 02/11/2026\"\n        }\n      ]\n    }\n  ]\n}"
+}

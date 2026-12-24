@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "ExclusionFindings",
+  "created": "2026-12-24T17:37:23+00:00",
+  "tokens": {
+    "input": 938,
+    "output": 346
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"line_no\": 8,\n      \"clause_no\": \"6.3\",\n      \"reason\": \"Television charges are not payable under the policy.\"\n    }\n  ]\n}"
+}

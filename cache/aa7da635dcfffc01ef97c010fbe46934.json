@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-24T17:25:36+00:00",
+  "tokens": {
+    "input": 2302,
+    "output": 1442
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"error_type\": \"date_conflict\",\n      \"location\": \"bill_line\",\n      \"line_no\": 7,\n      \"clause_no\": \"7.1\",\n      \"problem\": \"CT abdomen on line 7 is dated 27-Oct-2026, which is after the discharge date of 25-Oct-2026.\",\n      \"fix_action\": \"Verify the service date for the CT abdomen and correct it to a date within the admission period (22-Oct-2026 to 25-Oct-2026), or remove the charge if it was performed post-discharge.\",\n      \"quotes\": [\n        {\n          \"document\": \"bill\",\n          \"text\": \"Admitted On: 22-Oct-2026 Discharged On: 25-Oct-2026\"\n        },\n        {\n          \"document\": \"bill\",\n          \"text\": \"7 CT abdomen 27-Oct-2026 4,200.00 1 4,200.00\"\n        },\n        {\n          \"document\": \"policy\",\n          \"text\": \"7.1 Every billed service must be dated within the period from admission to discharge, both days included.\"\n        }\n      ]\n    }\n  ]\n}"
+}

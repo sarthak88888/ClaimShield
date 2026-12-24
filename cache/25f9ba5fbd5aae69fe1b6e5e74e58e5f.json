@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-24T17:35:12+00:00",
+  "tokens": {
+    "input": 2300,
+    "output": 2421
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"error_type\": \"missing_document\",\n      \"location\": \"bill_line\",\n      \"line_no\": 6,\n      \"clause_no\": \"5.2\",\n      \"problem\": \"Histopathology charges are billed on line 6, but the histopathology report is not included in the documents received.\",\n      \"fix_action\": \"Submit the histopathology report with the claim or remove the histopathology charges from the bill.\",\n      \"quotes\": [\n        {\n          \"document\": \"bill\",\n          \"text\": \"6 Histopathology - appendix specimen 30-May-2026 1,850.00 1 1,850.00\"\n        },\n        {\n          \"document\": \"policy\",\n          \"text\": \"5.2 Histopathology charges are payable only if the histopathology report is submitted with the claim.\"\n        }\n      ]\n    },\n    {\n      \"error_type\": \"date_conflict\",\n      \"location\": \"bill_line\",\n      \"line_no\": 11,\n      \"clause_no\": \"7.1\",\n      \"problem\": \"Medicines on line 11 are dated 04-Jun-2026, which is after the discharge date of 03-Jun-2026.\",\n      \"fix_action\": \"Correct the service date on line 11 if it was provided during the stay, or remove the post-discharge charge from the inpatient bill.\",\n      \"quotes\": [\n        {\n          \"document\": \"bill\",\n          \"text\": \"Admitted On: 29-May-2026 Discharged On: 03-Jun-2026\"\n        },\n        {\n          \"document\": \"bill\",\n          \"text\": \"11 Medicines 04-Jun-2026 2,340.00 1 2,340.00\"\n        },\n        {\n          \"document\": \"policy\",\n          \"text\": \"7.1 Every billed service must be dated within the period from admission to discharge, both days included.\"\n        }\n      ]\n    }\n  ]\n}"
+}

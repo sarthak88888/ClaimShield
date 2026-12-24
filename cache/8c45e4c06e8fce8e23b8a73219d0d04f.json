@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-24T17:25:50+00:00",
+  "tokens": {
+    "input": 2312,
+    "output": 1627
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"error_type\": \"missing_document\",\n      \"location\": \"bill_line\",\n      \"line_no\": 5,\n      \"clause_no\": \"5.1\",\n      \"problem\": \"Operation theatre charges are billed, but the required operation notes were not submitted with the claim.\",\n      \"fix_action\": \"Submit the operation notes with the claim or remove the OT charges.\",\n      \"quotes\": [\n        {\n          \"document\": \"bill\",\n          \"text\": \"5 31/07/2026 OT charges 1 15,500.00 15,500.00\"\n        },\n        {\n          \"document\": \"policy\",\n          \"text\": \"5.1 Operation theatre charges are payable only if the operation notes are submitted with the claim.\"\n        }\n      ]\n    }\n  ]\n}"
+}
