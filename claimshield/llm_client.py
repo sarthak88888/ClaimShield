@@ -106,10 +106,10 @@ _PROVIDERS: dict[str, Callable[[str, dict, str], tuple[str, dict]]] = {
 
 def _cache_path(provider: str, model: str, prompt: str, schema: dict) -> Path:
     # Thinking level and schema change the answer, so they are part of the key.
-    key = json.dumps(
-        [provider, model, _setting("LLM_THINKING_LEVEL", "LOW"), schema, prompt],
-        sort_keys=True,
-    )
+    parts = [provider, model, _setting("LLM_THINKING_LEVEL", "LOW"), schema, prompt]
+    if run_id := os.getenv("LLM_RUN_ID"):
+        parts.append(run_id)  # a repeat run asks again and has its own cache entries
+    key = json.dumps(parts, sort_keys=True)
     return CACHE_DIR / f"{hashlib.sha256(key.encode()).hexdigest()[:32]}.json"
 
 

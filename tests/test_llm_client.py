@@ -35,6 +35,7 @@ def provider(monkeypatch, tmp_path):
     monkeypatch.setattr(llm_client.time, "sleep", lambda seconds: None)
     monkeypatch.setenv("LLM_PROVIDER", "fake")
     monkeypatch.setenv("LLM_MODEL", "model-a")
+    monkeypatch.delenv("LLM_RUN_ID", raising=False)
     monkeypatch.setenv("LLM_THINKING_LEVEL", "LOW")
     return fake
 
@@ -46,7 +47,8 @@ def test_second_identical_call_uses_the_cache(provider):
 
 
 @pytest.mark.parametrize(
-    ("name", "value"), [("LLM_MODEL", "model-b"), ("LLM_THINKING_LEVEL", "HIGH")]
+    ("name", "value"),
+    [("LLM_MODEL", "model-b"), ("LLM_THINKING_LEVEL", "HIGH"), ("LLM_RUN_ID", "2")],
 )
 def test_changed_setting_is_a_new_call(provider, monkeypatch, name, value):
     provider.script = [GOOD, GOOD]
