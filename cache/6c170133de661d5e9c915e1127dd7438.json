@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "ExclusionFindings",
+  "created": "2026-12-24T18:47:38+00:00",
+  "tokens": {
+    "input": 936,
+    "output": 365
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"line_no\": 11,\n      \"clause_no\": \"6.1\",\n      \"reason\": \"Toiletries and personal hygiene products are not payable.\"\n    }\n  ]\n}"
+}

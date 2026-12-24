@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "ExclusionFindings",
+  "created": "2026-12-24T18:49:03+00:00",
+  "tokens": {
+    "input": 937,
+    "output": 308
+  },
+  "response": "{\"findings\": [{\"line_no\": 4, \"clause_no\": \"6.2\", \"reason\": \"Food and beverages supplied to visitors or attendants are not payable.\"}]}"
+}
