@@ -11,6 +11,7 @@ from claimshield.money import inr
 
 FOOTER = "SYNTHETIC TEST DOCUMENT - NOT A REAL PATIENT, HOSPITAL OR INSURER"
 LEFT, RIGHT, TOP = 45, 550, 790
+BOTTOM = 70  # a bill row below this starts a new page
 RIGHT_ALIGNED = {"qty", "rate", "amount"}
 
 # layout -> date format, wording, and columns as (field, heading, x position)
@@ -126,6 +127,12 @@ def draw_bill(path: Path, claim: dict) -> None:
     canvas.setFont("Helvetica", 9)
     for line in claim["lines"]:
         y -= 19
+        if y < BOTTOM:
+            canvas.showPage()
+            canvas.setFont("Helvetica-Oblique", 7)
+            canvas.drawString(LEFT, 30, FOOTER)
+            canvas.setFont("Helvetica", 9)
+            y = TOP
         draw_row(y, row_cells(line, layout))
     canvas.line(LEFT, y - 7, RIGHT, y - 7)
     canvas.setFont("Helvetica-Bold", 10)

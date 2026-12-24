@@ -1,0 +1,11 @@
+{
+  "claim_id": "stress-004",
+  "documents_received": [
+    "bill",
+    "discharge_summary",
+    "policy",
+    "operation_notes",
+    "histopathology_report",
+    "lab_report"
+  ]
+}

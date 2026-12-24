@@ -1,0 +1,442 @@
+{
+  "label": {
+    "claim_id": "stress-003",
+    "split": "stress",
+    "seed": 424203,
+    "errors": [
+      {
+        "error_type": "amount_mismatch",
+        "target": "bill.total",
+        "note": "total"
+      }
+    ]
+  },
+  "patient": {
+    "name": "Farah Demoria",
+    "id": "PID-789704",
+    "phone": "+91 00000 98943"
+  },
+  "bill": {
+    "bill_no": "SYN-81796",
+    "admission_date": {
+      "value": "2026-02-10",
+      "quote": "Admission Date: 10/02/2026"
+    },
+    "discharge_date": {
+      "value": "2026-02-17",
+      "quote": "Discharge Date: 17/02/2026"
+    },
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Consultant visit",
+        "category": "professional_fee",
+        "service_date": "2026-02-16",
+        "quantity": "1",
+        "unit_price": "875.00",
+        "amount": "875.00",
+        "quote": "1 16/02/2026 Consultant visit 1 875.00 875.00"
+      },
+      {
+        "line_no": 2,
+        "description": "Inj. metronidazole 500 mg",
+        "category": "pharmacy",
+        "service_date": "2026-02-12",
+        "quantity": "5",
+        "unit_price": "42.60",
+        "amount": "213.00",
+        "quote": "2 12/02/2026 Inj. metronidazole 500 mg 5 42.60 213.00"
+      },
+      {
+        "line_no": 3,
+        "description": "Syringe 5 ml",
+        "category": "consumable",
+        "service_date": "2026-02-11",
+        "quantity": "2",
+        "unit_price": "11.35",
+        "amount": "22.70",
+        "quote": "3 11/02/2026 Syringe 5 ml 2 11.35 22.70"
+      },
+      {
+        "line_no": 4,
+        "description": "Consultant visit",
+        "category": "professional_fee",
+        "service_date": "2026-02-15",
+        "quantity": "1",
+        "unit_price": "875.00",
+        "amount": "875.00",
+        "quote": "4 15/02/2026 Consultant visit 1 875.00 875.00"
+      },
+      {
+        "line_no": 5,
+        "description": "Consultant visit",
+        "category": "professional_fee",
+        "service_date": "2026-02-13",
+        "quantity": "1",
+        "unit_price": "875.00",
+        "amount": "875.00",
+        "quote": "5 13/02/2026 Consultant visit 1 875.00 875.00"
+      },
+      {
+        "line_no": 6,
+        "description": "Inj. paracetamol 1 g",
+        "category": "pharmacy",
+        "service_date": "2026-02-11",
+        "quantity": "4",
+        "unit_price": "118.45",
+        "amount": "473.80",
+        "quote": "6 11/02/2026 Inj. paracetamol 1 g 4 118.45 473.80"
+      },
+      {
+        "line_no": 7,
+        "description": "Absorbable suture",
+        "category": "consumable",
+        "service_date": "2026-02-11",
+        "quantity": "3",
+        "unit_price": "412.60",
+        "amount": "1237.80",
+        "quote": "7 11/02/2026 Absorbable suture 3 412.60 1,237.80"
+      },
+      {
+        "line_no": 8,
+        "description": "IV fluid - Ringer lactate",
+        "category": "pharmacy",
+        "service_date": "2026-02-13",
+        "quantity": "6",
+        "unit_price": "94.85",
+        "amount": "569.10",
+        "quote": "8 13/02/2026 IV fluid - Ringer lactate 6 94.85 569.10"
+      },
+      {
+        "line_no": 9,
+        "description": "Serum creatinine",
+        "category": "lab",
+        "service_date": "2026-02-15",
+        "quantity": "1",
+        "unit_price": "215.75",
+        "amount": "215.75",
+        "quote": "9 15/02/2026 Serum creatinine 1 215.75 215.75"
+      },
+      {
+        "line_no": 10,
+        "description": "Inj. ondansetron 4 mg",
+        "category": "pharmacy",
+        "service_date": "2026-02-13",
+        "quantity": "17",
+        "unit_price": "23.70",
+        "amount": "402.90",
+        "quote": "10 13/02/2026 Inj. ondansetron 4 mg 17 23.70 402.90"
+      },
+      {
+        "line_no": 11,
+        "description": "Complete blood count",
+        "category": "lab",
+        "service_date": "2026-02-11",
+        "quantity": "1",
+        "unit_price": "365.00",
+        "amount": "365.00",
+        "quote": "11 11/02/2026 Complete blood count 1 365.00 365.00"
+      },
+      {
+        "line_no": 12,
+        "description": "Consultant visit",
+        "category": "professional_fee",
+        "service_date": "2026-02-10",
+        "quantity": "1",
+        "unit_price": "875.00",
+        "amount": "875.00",
+        "quote": "12 10/02/2026 Consultant visit 1 875.00 875.00"
+      },
+      {
+        "line_no": 13,
+        "description": "Consultant visit",
+        "category": "professional_fee",
+        "service_date": "2026-02-12",
+        "quantity": "1",
+        "unit_price": "875.00",
+        "amount": "875.00",
+        "quote": "13 12/02/2026 Consultant visit 1 875.00 875.00"
+      },
+      {
+        "line_no": 14,
+        "description": "IV fluid - normal saline",
+        "category": "pharmacy",
+        "service_date": "2026-02-13",
+        "quantity": "8",
+        "unit_price": "71.25",
+        "amount": "570.00",
+        "quote": "14 13/02/2026 IV fluid - normal saline 8 71.25 570.00"
+      },
+      {
+        "line_no": 15,
+        "description": "Consultant visit",
+        "category": "professional_fee",
+        "service_date": "2026-02-11",
+        "quantity": "1",
+        "unit_price": "875.00",
+        "amount": "875.00",
+        "quote": "15 11/02/2026 Consultant visit 1 875.00 875.00"
+      },
+      {
+        "line_no": 16,
+        "description": "Sterile gauze pack",
+        "category": "consumable",
+        "service_date": "2026-02-11",
+        "quantity": "5",
+        "unit_price": "58.90",
+        "amount": "294.50",
+        "quote": "16 11/02/2026 Sterile gauze pack 5 58.90 294.50"
+      },
+      {
+        "line_no": 17,
+        "description": "Consultant visit",
+        "category": "professional_fee",
+        "service_date": "2026-02-14",
+        "quantity": "1",
+        "unit_price": "875.00",
+        "amount": "875.00",
+        "quote": "17 14/02/2026 Consultant visit 1 875.00 875.00"
+      },
+      {
+        "line_no": 18,
+        "description": "Patient diet (hospital ordered)",
+        "category": "other",
+        "service_date": "2026-02-10",
+        "quantity": "7",
+        "unit_price": "312.75",
+        "amount": "2189.25",
+        "quote": "18 10/02/2026 Patient diet (hospital ordered) 7 312.75 2,189.25"
+      },
+      {
+        "line_no": 19,
+        "description": "IV cannula",
+        "category": "consumable",
+        "service_date": "2026-02-11",
+        "quantity": "7",
+        "unit_price": "137.50",
+        "amount": "962.50",
+        "quote": "19 11/02/2026 IV cannula 7 137.50 962.50"
+      },
+      {
+        "line_no": 20,
+        "description": "Serum electrolytes",
+        "category": "lab",
+        "service_date": "2026-02-11",
+        "quantity": "1",
+        "unit_price": "448.25",
+        "amount": "448.25",
+        "quote": "20 11/02/2026 Serum electrolytes 1 448.25 448.25"
+      },
+      {
+        "line_no": 21,
+        "description": "Inj. pantoprazole 40 mg",
+        "category": "pharmacy",
+        "service_date": "2026-02-11",
+        "quantity": "7",
+        "unit_price": "56.15",
+        "amount": "393.05",
+        "quote": "21 11/02/2026 Inj. pantoprazole 40 mg 7 56.15 393.05"
+      },
+      {
+        "line_no": 22,
+        "description": "Surgeon fee - appendectomy",
+        "category": "professional_fee",
+        "service_date": "2026-02-11",
+        "quantity": "1",
+        "unit_price": "34750.00",
+        "amount": "34750.00",
+        "quote": "22 11/02/2026 Surgeon fee - appendectomy 1 34,750.00 34,750.00"
+      },
+      {
+        "line_no": 23,
+        "description": "C-reactive protein",
+        "category": "lab",
+        "service_date": "2026-02-14",
+        "quantity": "1",
+        "unit_price": "540.50",
+        "amount": "540.50",
+        "quote": "23 14/02/2026 C-reactive protein 1 540.50 540.50"
+      },
+      {
+        "line_no": 24,
+        "description": "Nursing charges",
+        "category": "nursing",
+        "service_date": "2026-02-10",
+        "quantity": "7",
+        "unit_price": "827.50",
+        "amount": "5792.50",
+        "quote": "24 10/02/2026 Nursing charges 7 827.50 5,792.50"
+      },
+      {
+        "line_no": 25,
+        "description": "Tab. pantoprazole 40 mg",
+        "category": "pharmacy",
+        "service_date": "2026-02-11",
+        "quantity": "14",
+        "unit_price": "9.65",
+        "amount": "135.10",
+        "quote": "25 11/02/2026 Tab. pantoprazole 40 mg 14 9.65 135.10"
+      },
+      {
+        "line_no": 26,
+        "description": "Histopathology - appendix specimen",
+        "category": "histopathology",
+        "service_date": "2026-02-11",
+        "quantity": "1",
+        "unit_price": "1635.00",
+        "amount": "1635.00",
+        "quote": "26 11/02/2026 Histopathology - appendix specimen 1 1,635.00 1,635.00"
+      },
+      {
+        "line_no": 27,
+        "description": "Ultrasound abdomen",
+        "category": "imaging",
+        "service_date": "2026-02-10",
+        "quantity": "1",
+        "unit_price": "1890.00",
+        "amount": "1890.00",
+        "quote": "27 10/02/2026 Ultrasound abdomen 1 1,890.00 1,890.00"
+      },
+      {
+        "line_no": 28,
+        "description": "Operation theatre charges",
+        "category": "operation_theatre",
+        "service_date": "2026-02-11",
+        "quantity": "1",
+        "unit_price": "16480.00",
+        "amount": "16480.00",
+        "quote": "28 11/02/2026 Operation theatre charges 1 16,480.00 16,480.00"
+      },
+      {
+        "line_no": 29,
+        "description": "C-reactive protein",
+        "category": "lab",
+        "service_date": "2026-02-11",
+        "quantity": "1",
+        "unit_price": "540.50",
+        "amount": "540.50",
+        "quote": "29 11/02/2026 C-reactive protein 1 540.50 540.50"
+      },
+      {
+        "line_no": 30,
+        "description": "IV infusion set",
+        "category": "consumable",
+        "service_date": "2026-02-11",
+        "quantity": "13",
+        "unit_price": "164.25",
+        "amount": "2135.25",
+        "quote": "30 11/02/2026 IV infusion set 13 164.25 2,135.25"
+      },
+      {
+        "line_no": 31,
+        "description": "Complete blood count",
+        "category": "lab",
+        "service_date": "2026-02-14",
+        "quantity": "1",
+        "unit_price": "365.00",
+        "amount": "365.00",
+        "quote": "31 14/02/2026 Complete blood count 1 365.00 365.00"
+      },
+      {
+        "line_no": 32,
+        "description": "Inj. ceftriaxone 1 g",
+        "category": "pharmacy",
+        "service_date": "2026-02-12",
+        "quantity": "8",
+        "unit_price": "87.35",
+        "amount": "698.80",
+        "quote": "32 12/02/2026 Inj. ceftriaxone 1 g 8 87.35 698.80"
+      },
+      {
+        "line_no": 33,
+        "description": "Tab. cefixime 200 mg",
+        "category": "pharmacy",
+        "service_date": "2026-02-11",
+        "quantity": "5",
+        "unit_price": "13.40",
+        "amount": "67.00",
+        "quote": "33 11/02/2026 Tab. cefixime 200 mg 5 13.40 67.00"
+      },
+      {
+        "line_no": 34,
+        "description": "Serum electrolytes",
+        "category": "lab",
+        "service_date": "2026-02-16",
+        "quantity": "1",
+        "unit_price": "448.25",
+        "amount": "448.25",
+        "quote": "34 16/02/2026 Serum electrolytes 1 448.25 448.25"
+      },
+      {
+        "line_no": 35,
+        "description": "Tab. paracetamol 650 mg",
+        "category": "pharmacy",
+        "service_date": "2026-02-11",
+        "quantity": "5",
+        "unit_price": "2.15",
+        "amount": "10.75",
+        "quote": "35 11/02/2026 Tab. paracetamol 650 mg 5 2.15 10.75"
+      },
+      {
+        "line_no": 36,
+        "description": "Room rent - single room",
+        "category": "room",
+        "service_date": "2026-02-10",
+        "quantity": "7",
+        "unit_price": "4850",
+        "amount": "33950",
+        "quote": "36 10/02/2026 Room rent - single room 7 4,850.00 33,950.00"
+      },
+      {
+        "line_no": 37,
+        "description": "Anaesthetist fee",
+        "category": "professional_fee",
+        "service_date": "2026-02-11",
+        "quantity": "1",
+        "unit_price": "9125.00",
+        "amount": "9125.00",
+        "quote": "37 11/02/2026 Anaesthetist fee 1 9,125.00 9,125.00"
+      },
+      {
+        "line_no": 38,
+        "description": "Serum creatinine",
+        "category": "lab",
+        "service_date": "2026-02-10",
+        "quantity": "1",
+        "unit_price": "215.75",
+        "amount": "215.75",
+        "quote": "38 10/02/2026 Serum creatinine 1 215.75 215.75"
+      },
+      {
+        "line_no": 39,
+        "description": "Surgical gloves (pair)",
+        "category": "consumable",
+        "service_date": "2026-02-11",
+        "quantity": "11",
+        "unit_price": "46.75",
+        "amount": "514.25",
+        "quote": "39 11/02/2026 Surgical gloves (pair) 11 46.75 514.25"
+      }
+    ],
+    "total": {
+      "value": "124046.25",
+      "quote": "Grand Total: Rs. 1,24,046.25"
+    }
+  },
+  "discharge_summary": {
+    "diagnosis": "Acute appendicitis with localised peritonitis",
+    "procedure": "Open appendectomy",
+    "admission_date": {
+      "value": "2026-02-10",
+      "quote": "Admission Date: 10/02/2026"
+    },
+    "discharge_date": {
+      "value": "2026-02-17",
+      "quote": "Discharge Date: 17/02/2026"
+    },
+    "procedure_date": {
+      "value": "2026-02-11",
+      "quote": "Date of Procedure: 11/02/2026"
+    }
+  }
+}

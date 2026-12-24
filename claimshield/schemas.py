@@ -305,6 +305,7 @@ class Flag(BaseModel):
 class Split(StrEnum):
     DEV = "dev"
     HELD_OUT = "held_out"
+    STRESS = "stress"
 
 
 class PlantedError(BaseModel):
