@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "ExclusionFindings",
+  "created": "2026-12-24T17:18:02+00:00",
+  "tokens": {
+    "input": 1185,
+    "output": 692
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"line_no\": 36,\n      \"clause_no\": \"6.1\",\n      \"reason\": \"Bath soap and shampoo are toiletries and personal hygiene products, which are not payable.\"\n    }\n  ]\n}"
+}
