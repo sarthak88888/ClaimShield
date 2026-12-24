@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "ExclusionFindings",
+  "created": "2026-12-24T18:21:40+00:00",
+  "tokens": {
+    "input": 939,
+    "output": 418
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"line_no\": 12,\n      \"clause_no\": \"6.4\",\n      \"reason\": \"Registration charges are not payable.\"\n    }\n  ]\n}"
+}

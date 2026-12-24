@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "ExclusionFindings",
+  "created": "2026-12-24T18:22:44+00:00",
+  "tokens": {
+    "input": 932,
+    "output": 254
+  },
+  "response": "{\n  \"findings\": []\n}"
+}
