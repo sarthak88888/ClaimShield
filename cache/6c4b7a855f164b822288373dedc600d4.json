@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-24T16:59:04+00:00",
+  "tokens": {
+    "input": 3299,
+    "output": 3320
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"error_type\": \"excluded_item\",\n      \"location\": \"bill_line\",\n      \"line_no\": 36,\n      \"clause_no\": \"6.1\",\n      \"problem\": \"Bill line 36 charges Rs. 236.40 for bath soap and shampoo, which are toiletries and personal hygiene products excluded by policy clause 6.1.\",\n      \"fix_action\": \"Remove line 36 (Bath soap and shampoo) from the claim and reduce the bill total by Rs. 236.40.\",\n      \"quotes\": [\n        {\n          \"document\": \"bill\",\n          \"text\": \"36 Bath soap and shampoo 02-Nov-2026 236.40 1 236.40\"\n        },\n        {\n          \"document\": \"policy\",\n          \"text\": \"6.1 Toiletries and personal hygiene products are not payable.\"\n        }\n      ]\n    }\n  ]\n}"
+}
