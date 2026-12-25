@@ -7,6 +7,7 @@ exact text that proves each one. It never approves or rejects a claim. A person 
 This is a solo prototype for the ATOM AI Hackathon. It uses synthetic data only.
 
 ## Try it
+**Live demo:** https://claimshield-494ahxqvytrvesm9z6qjc9.streamlit.app
 
 You need Python 3.12. The five example claims run from saved LLM answers, so **no API
 key is needed**.
