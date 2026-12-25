@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "ExclusionFindings",
+  "created": "2026-12-25T11:04:31+00:00",
+  "tokens": {
+    "input": 940,
+    "output": 297
+  },
+  "response": "{\"findings\": [{\"line_no\": 7, \"clause_no\": \"6.1\", \"reason\": \"Shampoo and shaving kit are toiletries and personal hygiene products, which are not payable.\"}]}"
+}
