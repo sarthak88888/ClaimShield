@@ -12,6 +12,10 @@ class NoTextError(ValueError):
     """The PDF has no text layer, for example a scan."""
 
 
+class UnreadablePdfError(ValueError):
+    """The file is damaged, password-protected or not a PDF."""
+
+
 def squash(text: str) -> str:
     """Collapse whitespace, so a quote can be found across line breaks."""
     return re.sub(r"\s+", " ", text).strip()
@@ -39,11 +43,16 @@ def page_rows(page: pymupdf.Page) -> list[tuple[str, pymupdf.Rect]]:
 
 def extract_text(source: Path | bytes) -> str:
     """Read a PDF from a path or from uploaded bytes."""
-    if isinstance(source, bytes):
-        document = pymupdf.open(stream=source, filetype="pdf")
-    else:
-        document = pymupdf.open(source)
+    try:
+        if isinstance(source, bytes):
+            document = pymupdf.open(stream=source, filetype="pdf")
+        else:
+            document = pymupdf.open(source)
+    except pymupdf.FileDataError as exc:
+        raise UnreadablePdfError("the file is damaged or is not a PDF") from exc
     with document:
+        if document.needs_pass:
+            raise UnreadablePdfError("the PDF is password-protected")
         text = "\n".join(row for page in document for row, _ in page_rows(page))
     if not text.strip():
         raise NoTextError("no text layer found; scanned PDFs are not supported")

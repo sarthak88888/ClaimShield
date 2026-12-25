@@ -4,13 +4,12 @@ import json
 from datetime import date
 from pathlib import Path
 
-import pymupdf
 import streamlit as st
 
 from claimshield.extract import load_claim, make_claim
 from claimshield.fhir import to_bundle
 from claimshield.llm_client import LLMError, has_key
-from claimshield.pdf_text import NoTextError
+from claimshield.pdf_text import NoTextError, UnreadablePdfError
 from claimshield.pdf_view import page_images
 from claimshield.pipeline import POLICY_PDF, ClaimReport, analyse
 from claimshield.schemas import DocumentType, ErrorType, Flag, FlagSource
@@ -97,8 +96,8 @@ def run_checks(load, policy_pdf: bytes) -> tuple[ClaimReport, list] | None:
             return analyse(claim, policy_pdf), claim.documents_received
     except NoTextError:
         st.error("A PDF has no text in it. Scanned documents are not supported yet.")
-    except pymupdf.FileDataError:
-        st.error("A file could not be opened. Check that every file is a valid PDF.")
+    except UnreadablePdfError as exc:
+        st.error(f"A file could not be opened: {exc}.")
     except LLMError as exc:
         st.error(
             "The check did not finish, so there is no result for this claim. "

@@ -137,4 +137,5 @@ python -m bench.report
 | `claimshield/fhir.py` | Draft FHIR R4 claim export |
 | `claimshield/llm_client.py` | The only file that calls an LLM |
 | `bench/` | Claim generators, baseline, scoring and reports |
+| `data/live_demo/` | One claim to upload by hand. Not part of any benchmark |
 | `tests/` | Automated tests |
