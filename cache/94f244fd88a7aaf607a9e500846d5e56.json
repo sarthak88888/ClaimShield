@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-25T09:02:00+00:00",
+  "tokens": {
+    "input": 3300,
+    "output": 2486
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"error_type\": \"amount_mismatch\",\n      \"location\": \"bill_line\",\n      \"line_no\": 16,\n      \"clause_no\": \"7.2\",\n      \"problem\": \"On line 16, 19 units of Inj. metronidazole 500 mg at Rs. 42.60 each equals Rs. 809.40, not Rs. 845.40.\",\n      \"fix_action\": \"Correct the line 16 amount to Rs. 809.40 and update the bill grand total accordingly.\",\n      \"quotes\": [\n        {\n          \"document\": \"bill\",\n          \"text\": \"16 30/03/2026 Inj. metronidazole 500 mg 19 42.60 845.40\"\n        },\n        {\n          \"document\": \"policy\",\n          \"text\": \"7.2 The amount of each bill line must equal quantity multiplied by unit price, and the bill total must equal the sum of all line amounts.\"\n        }\n      ]\n    }\n  ]\n}"
+}
