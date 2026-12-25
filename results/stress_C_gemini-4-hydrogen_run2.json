@@ -1,0 +1,43 @@
+{
+  "saved": "2026-12-25T09:24:48+00:00",
+  "claims": 6,
+  "clean_claims": 1,
+  "clean_claims_flagged": 0,
+  "flags_for_human_review": 0,
+  "per_type": {
+    "amount_mismatch": {
+      "caught": 2,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "date_conflict": {
+      "caught": 1,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "excluded_item": {
+      "caught": 1,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "missing_document": {
+      "caught": 1,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "room_rent_limit": {
+      "caught": 1,
+      "missed": 0,
+      "false_alarms": 0
+    }
+  },
+  "misses_and_false_alarms": [],
+  "flags": {
+    "stress-001": "amount_mismatch@bill.line.16",
+    "stress-002": "no flags",
+    "stress-003": "amount_mismatch@bill.total",
+    "stress-004": "missing_document@bill.line.12, room_rent_limit@bill.line.17",
+    "stress-005": "date_conflict@bill.line.7",
+    "stress-006": "excluded_item@bill.line.36"
+  }
+}

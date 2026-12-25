@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-25T09:21:52+00:00",
+  "tokens": {
+    "input": 3299,
+    "output": 2749
+  },
+  "response": "{\"findings\": [{\"error_type\": \"excluded_item\", \"location\": \"bill_line\", \"line_no\": 36, \"clause_no\": \"6.1\", \"problem\": \"Bath soap and shampoo are toiletries/personal hygiene products, which are excluded under the policy.\", \"fix_action\": \"Remove line 36 (Bath soap and shampoo) from the claimable bill.\", \"quotes\": [{\"document\": \"bill\", \"text\": \"36 Bath soap and shampoo 02-Nov-2026 236.40 1 236.40\"}, {\"document\": \"policy\", \"text\": \"6.1 Toiletries and personal hygiene products are not payable.\"}]}]}"
+}

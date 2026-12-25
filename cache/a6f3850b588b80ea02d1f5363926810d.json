@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-25T09:21:04+00:00",
+  "tokens": {
+    "input": 3259,
+    "output": 3709
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"error_type\": \"missing_document\",\n      \"location\": \"bill_line\",\n      \"line_no\": 12,\n      \"clause_no\": \"5.3\",\n      \"problem\": \"Ultrasound abdomen is billed on line 12, but the imaging report is not in the list of documents received.\",\n      \"fix_action\": \"Submit the imaging report for the ultrasound abdomen.\",\n      \"quotes\": [\n        {\n          \"document\": \"bill\",\n          \"text\": \"12 Ultrasound abdomen 13-Sep-2026 1,890.00 1 1,890.00\"\n        },\n        {\n          \"document\": \"policy\",\n          \"text\": \"5.3 Imaging charges, such as ultrasound or CT, are payable only if the imaging report is submitted with the claim.\"\n        }\n      ]\n    },\n    {\n      \"error_type\": \"room_rent_limit\",\n      \"location\": \"bill_line\",\n      \"line_no\": 17,\n      \"clause_no\": \"3.1\",\n      \"problem\": \"Room rent is billed at Rs. 5,150.00 per day, which exceeds the policy limit of Rs. 5,000.00 per day (1% of the Rs. 5,00,000 Sum Insured).\",\n      \"fix_action\": \"Adjust the room rent rate to Rs. 5,000.00 per day or note the excess as non-payable.\",\n      \"quotes\": [\n        {\n          \"document\": \"bill\",\n          \"text\": \"17 Room rent - single room 13-Sep-2026 5,150.00 7 36,050.00\"\n        },\n        {\n          \"document\": \"policy\",\n          \"text\": \"1.2 The Sum Insured is Rs. 5,00,000 per policy year.\"\n        },\n        {\n          \"document\": \"policy\",\n          \"text\": \"3.1 Room rent is payable up to 1% of the Sum Insured per day. A charge exactly equal to this limit is payable.\"\n        }\n      ]\n    }\n  ]\n}"
+}

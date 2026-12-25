@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-25T09:20:35+00:00",
+  "tokens": {
+    "input": 3295,
+    "output": 3676
+  },
+  "response": "{\"findings\": [{\"error_type\": \"amount_mismatch\", \"location\": \"bill_total\", \"line_no\": null, \"clause_no\": \"7.2\", \"problem\": \"The bill grand total of Rs. 1,24,046.25 does not equal the sum of all line amounts, which is Rs. 1,23,776.25.\", \"fix_action\": \"Correct the bill grand total to Rs. 1,23,776.25.\", \"quotes\": [{\"document\": \"bill\", \"text\": \"Grand Total: Rs. 1,24,046.25\"}, {\"document\": \"policy\", \"text\": \"7.2 The amount of each bill line must equal quantity multiplied by unit price, and the bill total must equal the sum of all line amounts.\"}]}]}"
+}

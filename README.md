@@ -74,6 +74,12 @@ Raw counts on synthetic claims with planted errors, using `gemini-4-hydrogen`:
 | Held-out, run once after the freeze | A: one prompt | not complete yet | | |
 | Held-out, run once after the freeze | B: rules + exclusions | not complete yet | | |
 | Held-out, run once after the freeze | C: full product | not complete yet | | |
+
+Repeatability, without saved answers:
+
+- Stress, about 40 lines per bill, system A: same flags on 6 of 6 claims when asked a second time.
+- Stress, about 40 lines per bill, system B: same flags on 6 of 6 claims when asked a second time.
+- Stress, about 40 lines per bill, system C: same flags on 6 of 6 claims when asked a second time.
 <!-- results:end -->
 
 **What this shows.** I expected the full pipeline to beat a single LLM prompt. So far it

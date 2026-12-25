@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-25T09:21:38+00:00",
+  "tokens": {
+    "input": 3306,
+    "output": 3414
+  },
+  "response": "{\"findings\": [{\"error_type\": \"date_conflict\", \"location\": \"bill_line\", \"line_no\": 7, \"clause_no\": \"7.1\", \"problem\": \"Bill line 7 is dated 01/08/2026, which is after the discharge date of 30/07/2026.\", \"fix_action\": \"Correct the service date on bill line 7 to fall within the admission and discharge dates, or remove the charge if it was not provided during the stay.\", \"quotes\": [{\"document\": \"bill\", \"text\": \"Admission Date: 23/07/2026 Discharge Date: 30/07/2026\"}, {\"document\": \"bill\", \"text\": \"7 01/08/2026 IV fluid - Ringer lactate 17 94.85 1,612.45\"}, {\"document\": \"policy\", \"text\": \"7.1 Every billed service must be dated within the period from admission to discharge, both days included.\"}]}]}"
+}
