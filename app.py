@@ -1,11 +1,14 @@
 """ClaimShield demo.   streamlit run app.py"""
 
+import json
+from datetime import date
 from pathlib import Path
 
 import pymupdf
 import streamlit as st
 
 from claimshield.extract import load_claim, make_claim
+from claimshield.fhir import to_bundle
 from claimshield.llm_client import LLMError, has_key
 from claimshield.pdf_text import NoTextError
 from claimshield.pdf_view import page_images
@@ -87,10 +90,11 @@ def choose_upload():
     return key, files, load
 
 
-def run_checks(load, policy_pdf: bytes) -> ClaimReport | None:
+def run_checks(load, policy_pdf: bytes) -> tuple[ClaimReport, list] | None:
     try:
         with st.spinner("Reading the documents and running the checks..."):
-            return analyse(load(), policy_pdf)
+            claim = load()
+            return analyse(claim, policy_pdf), claim.documents_received
     except NoTextError:
         st.error("A PDF has no text in it. Scanned documents are not supported yet.")
     except pymupdf.FileDataError:
@@ -133,7 +137,7 @@ def show_flag(flag: Flag, number: int, run: int) -> None:
         )
 
 
-def show_report(report: ClaimReport, files: dict, run: int) -> None:
+def show_report(report: ClaimReport, received: list, files: dict, run: int) -> None:
     findings, documents = st.columns([5, 6], gap="large")
     with findings:
         # Uncertain flags come last, but they are never hidden.
@@ -156,6 +160,16 @@ def show_report(report: ClaimReport, files: dict, run: int) -> None:
             report.model_dump_json(indent=2, include={"claim_id", "flags"}),
             file_name=f"{report.claim_id}_report.json",
             mime="application/json",
+        )
+        st.download_button(
+            "Download draft claim (FHIR R4)",
+            json.dumps(to_bundle(report, received, date.today()), indent=2),
+            file_name=f"{report.claim_id}_fhir.json",
+            mime="application/json",
+        )
+        st.caption(
+            "Draft only: values are as printed, so fix any flagged problems first. "
+            "Patient details are left out. Not validated against NHCX profiles."
         )
     with documents:
         st.subheader("Documents")
@@ -200,18 +214,19 @@ def main() -> None:
     key, files, load = choice
     if st.sidebar.button("Check claim", type="primary", width="stretch"):
         st.session_state.pop("result", None)
-        report = run_checks(load, files[DocumentType.POLICY])
-        if report is None:
+        checked = run_checks(load, files[DocumentType.POLICY])
+        if checked is None:
             return
         run = st.session_state.get("run", 0) + 1
         st.session_state["run"] = run  # new decision buttons for every run
-        st.session_state["result"] = (key, report, run)
+        st.session_state["result"] = (key, checked, run)
 
-    saved_key, report, run = st.session_state.get("result", (None, None, 0))
-    if report is None or saved_key != key:
+    saved_key, checked, run = st.session_state.get("result", (None, None, 0))
+    if checked is None or saved_key != key:
         st.info("Press **Check claim** to start.")
         return
-    show_report(report, files, run)
+    report, received = checked
+    show_report(report, received, files, run)
 
 
 if __name__ == "__main__":

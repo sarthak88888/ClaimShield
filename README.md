@@ -118,7 +118,10 @@ python -m bench.report
 - Masking misses addresses and names without a label.
 - Confirm and Dismiss choices in the app are not saved.
 
-**Not built:** OCR, FHIR/NHCX export, appeal drafting, learning from feedback, and login.
+- The FHIR R4 export is a draft. It leaves out patient details and has not been validated
+  against the NHCX profiles.
+
+**Not built:** OCR, NHCX submission, appeal drafting, learning from feedback, and login.
 
 ## Code map
 
@@ -130,6 +133,7 @@ python -m bench.report
 | `claimshield/rules.py` | Amount, date, room-rent and document checks |
 | `claimshield/exclusions.py`, `reviewer.py` | LLM checks |
 | `claimshield/verify.py` | Quote and value verification |
+| `claimshield/fhir.py` | Draft FHIR R4 claim export |
 | `claimshield/llm_client.py` | The only file that calls an LLM |
 | `bench/` | Claim generators, baseline, scoring and reports |
 | `tests/` | Automated tests |
