@@ -63,7 +63,15 @@ def test_changing_the_claim_hides_the_old_result(stub_llm):
     assert "Check claim" in app.info[0].value
 
 
-def test_upload_mode_waits_for_files():
+def test_upload_is_hidden_without_a_key(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    app = AppTest.from_file(APP, default_timeout=30).run()
+    assert app.sidebar.radio[0].options == ["Example claims"]
+    assert any("Demo mode" in caption.value for caption in app.sidebar.caption)
+
+
+def test_upload_mode_waits_for_files(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "test-only")
     app = AppTest.from_file(APP, default_timeout=30).run()
     app.sidebar.radio[0].set_value("Upload PDFs").run()
     assert not app.exception

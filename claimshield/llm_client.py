@@ -25,6 +25,8 @@ T = TypeVar("T", bound=BaseModel)
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE_DIR = ROOT / "cache"
+# The model behind the committed cache, so a fresh clone runs the demo without .env.
+DEFAULT_MODEL = "gemini-4-hydrogen"
 MAX_ATTEMPTS = 4
 TIMEOUT_MS = 120_000
 
@@ -45,6 +47,15 @@ def _setting(name: str, default: str | None = None) -> str:
     if not value:
         raise LLMError(f"{name} is not set in .env")
     return value
+
+
+def model_name() -> str:
+    return _setting("LLM_MODEL", DEFAULT_MODEL)
+
+
+def has_key() -> bool:
+    """Without a key, only claims that are already cached can be checked."""
+    return bool(os.getenv("GEMINI_API_KEY"))
 
 
 def _network_errors() -> tuple[type[Exception], ...]:
@@ -125,7 +136,7 @@ def _wait_for_slot() -> None:
 def generate(prompt: str, schema: type[T]) -> T:
     """Return a validated `schema` instance, from cache when possible."""
     provider = _setting("LLM_PROVIDER", "gemini")
-    model = _setting("LLM_MODEL")
+    model = model_name()
     if provider not in _PROVIDERS:
         raise LLMError(f"unknown LLM_PROVIDER '{provider}'")
     json_schema = schema.model_json_schema()

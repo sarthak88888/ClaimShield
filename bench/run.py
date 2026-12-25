@@ -26,7 +26,7 @@ from bench.heldout import OUT_DIR
 from bench.score import Score
 from bench.stress import STRESS_DIR
 from claimshield.extract import load_claim
-from claimshield.llm_client import LLMError
+from claimshield.llm_client import LLMError, model_name
 from claimshield.pdf_text import extract_text
 from claimshield.pipeline import POLICY_PDF, analyse
 from claimshield.schemas import ClaimLabel, Flag
@@ -82,7 +82,7 @@ def run_benchmark(
 
 
 def result_path(name: str, system: str, run: int) -> Path:
-    model = os.getenv("LLM_MODEL", "unknown").replace("/", "_")
+    model = model_name().replace("/", "_")
     suffix = f"_run{run}" if run > 1 else ""
     return RESULTS_DIR / f"{name}_{system}_{model}{suffix}.json"
 

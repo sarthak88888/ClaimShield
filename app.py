@@ -6,7 +6,7 @@ import pymupdf
 import streamlit as st
 
 from claimshield.extract import load_claim, make_claim
-from claimshield.llm_client import LLMError
+from claimshield.llm_client import LLMError, has_key
 from claimshield.pdf_text import NoTextError
 from claimshield.pdf_view import page_images
 from claimshield.pipeline import POLICY_PDF, ClaimReport, analyse
@@ -181,7 +181,13 @@ def main() -> None:
         "Checks a hospital insurance claim for problems before it is submitted. "
         "It never approves or rejects a claim. You decide."
     )
-    mode = st.sidebar.radio("Claim", ["Example claims", "Upload PDFs"])
+    modes = ["Example claims", "Upload PDFs"] if has_key() else ["Example claims"]
+    mode = st.sidebar.radio("Claim", modes)
+    if not has_key():
+        st.sidebar.caption(
+            "Demo mode: these claims use saved LLM answers. "
+            "Run the app with your own API key to upload PDFs."
+        )
     choice = choose_demo_claim() if mode == "Example claims" else choose_upload()
     st.sidebar.caption(
         "Patient name, ID and phone are masked before any text is sent to the LLM. "
@@ -208,4 +214,5 @@ def main() -> None:
     show_report(report, files, run)
 
 
-main()
+if __name__ == "__main__":
+    main()
