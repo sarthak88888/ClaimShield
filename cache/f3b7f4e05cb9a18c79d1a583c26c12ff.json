@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-25T13:33:01+00:00",
+  "tokens": {
+    "input": 2356,
+    "output": 1759
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"error_type\": \"date_conflict\",\n      \"location\": \"bill_line\",\n      \"line_no\": 9,\n      \"clause_no\": \"7.1\",\n      \"problem\": \"Bill line 9 (Biopsy examination of appendix) is dated 18.04.2025, which is before the admission date of 22.04.2025.\",\n      \"fix_action\": \"Verify the date of the biopsy examination and correct it to fall within the admission period (22.04.2025 to 25.04.2025), or remove the charge if it was performed prior to admission.\",\n      \"quotes\": [\n        {\n          \"document\": \"bill\",\n          \"text\": \"Date of Admission: 22.04.2025\"\n        },\n        {\n          \"document\": \"bill\",\n          \"text\": \"Date of Discharge: 25.04.2025\"\n        },\n        {\n          \"document\": \"bill\",\n          \"text\": \"9 Biopsy examination of appendix 1 2,100.00 2,100.00 18.04.2025\"\n        },\n        {\n          \"document\": \"policy\",\n          \"text\": \"7.1 Every billed service must be dated within the period from admission to discharge, both days included.\"\n        }\n      ]\n    }\n  ]\n}"
+}

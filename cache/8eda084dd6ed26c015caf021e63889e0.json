@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-25T13:32:13+00:00",
+  "tokens": {
+    "input": 2295,
+    "output": 1822
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"error_type\": \"missing_document\",\n      \"location\": \"bill_line\",\n      \"line_no\": 1,\n      \"clause_no\": \"5.4\",\n      \"problem\": \"Laboratory charges are billed on line 1 (and line 10), but the required laboratory report is not in the list of documents received.\",\n      \"fix_action\": \"Obtain and submit the laboratory report for the billed laboratory tests.\",\n      \"quotes\": [\n        {\n          \"document\": \"policy\",\n          \"text\": \"5.4 Laboratory charges are payable only if the laboratory report is submitted with the claim.\"\n        },\n        {\n          \"document\": \"bill\",\n          \"text\": \"5 Jun 2025 1 Liver and kidney function panel 1,100.00 1 1,100.00\"\n        }\n      ]\n    }\n  ]\n}"
+}
