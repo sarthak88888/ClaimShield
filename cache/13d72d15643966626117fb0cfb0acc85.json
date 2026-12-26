@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-26T13:21:09+00:00",
+  "tokens": {
+    "input": 2297,
+    "output": 1673
+  },
+  "response": "{\"findings\": [{\"error_type\": \"amount_mismatch\", \"location\": \"bill_total\", \"line_no\": null, \"clause_no\": \"7.2\", \"problem\": \"The bill total of Rs. 95,412.00 does not equal the sum of the line amounts, which is Rs. 94,662.00.\", \"fix_action\": \"Recalculate and correct the bill total to Rs. 94,662.00.\", \"quotes\": [{\"document\": \"bill\", \"text\": \"Bill Total (Rs.): 95,412.00\"}, {\"document\": \"policy\", \"text\": \"7.2 The amount of each bill line must equal quantity multiplied by unit price, and the bill total must\\nequal the sum of all line amounts.\"}]}, {\"error_type\": \"missing_document\", \"location\": \"bill_line\", \"line_no\": 5, \"clause_no\": \"5.1\", \"problem\": \"Operation theatre charges are billed, but the required operation notes were not submitted with the claim.\", \"fix_action\": \"Submit the operation notes with the claim.\", \"quotes\": [{\"document\": \"bill\", \"text\": \"9 Aug 2025 5 Theatre usage - appendix surgery 13,800.00 1 13,800.00\"}, {\"document\": \"policy\", \"text\": \"5.1 Operation theatre charges are payable only if the operation notes are submitted with the claim.\"}]}]}"
+}

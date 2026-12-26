@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-26T13:20:30+00:00",
+  "tokens": {
+    "input": 2351,
+    "output": 1365
+  },
+  "response": "{\n  \"findings\": []\n}"
+}

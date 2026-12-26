@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-26T13:08:28+00:00",
+  "tokens": {
+    "input": 2340,
+    "output": 1531
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"error_type\": \"excluded_item\",\n      \"location\": \"bill_line\",\n      \"line_no\": 4,\n      \"clause_no\": \"6.1\",\n      \"problem\": \"Toiletries and personal hygiene products (soap, comb and toothpaste pack) are not payable under the policy.\",\n      \"fix_action\": \"Remove line 4 (Soap, comb and toothpaste pack) from the claim.\",\n      \"quotes\": [\n        {\n          \"document\": \"bill\",\n          \"text\": \"18 Feb 2025 4 Soap, comb and toothpaste pack 260.00 1 260.00\"\n        },\n        {\n          \"document\": \"policy\",\n          \"text\": \"6.1 Toiletries and personal hygiene products are not payable.\"\n        }\n      ]\n    }\n  ]\n}"
+}

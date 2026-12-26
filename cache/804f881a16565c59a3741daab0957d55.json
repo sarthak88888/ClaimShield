@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "LocatedFindings",
+  "created": "2026-12-26T13:23:36+00:00",
+  "tokens": {
+    "input": 2353,
+    "output": 1803
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"error_type\": \"amount_mismatch\",\n      \"location\": \"bill_line\",\n      \"line_no\": 11,\n      \"clause_no\": \"7.2\",\n      \"problem\": \"On bill line 11, 6 units at Rs. 212.00 each equals Rs. 1,272.00, not Rs. 1,452.00.\",\n      \"fix_action\": \"Correct the charge on line 11 to Rs. 1,272.00 and update the Net Amount Due accordingly.\",\n      \"quotes\": [\n        {\n          \"document\": \"bill\",\n          \"text\": \"11 Injectable antibiotics 6 212.00 1,452.00 27.08.2025\"\n        },\n        {\n          \"document\": \"policy\",\n          \"text\": \"7.2 The amount of each bill line must equal quantity multiplied by unit price, and the bill total must equal the sum of all line amounts.\"\n        }\n      ]\n    }\n  ]\n}"
+}
