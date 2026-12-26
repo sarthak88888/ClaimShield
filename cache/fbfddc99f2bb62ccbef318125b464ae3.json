@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "schema": "ExclusionFindings",
+  "created": "2026-12-26T13:42:49+00:00",
+  "tokens": {
+    "input": 953,
+    "output": 457
+  },
+  "response": "{\n  \"findings\": [\n    {\n      \"line_no\": 4,\n      \"clause_no\": \"6.1\",\n      \"reason\": \"Soap, comb and toothpaste pack are toiletries and personal hygiene products, which are not payable.\"\n    }\n  ]\n}"
+}
