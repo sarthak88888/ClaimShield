@@ -1,4 +1,4 @@
-﻿"""The only file that talks to an LLM provider.
+"""The only file that talks to an LLM provider.
 
     generate(prompt, Schema) -> validated Schema instance
 

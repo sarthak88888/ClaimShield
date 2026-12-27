@@ -72,9 +72,9 @@ Raw counts on synthetic claims with planted errors, using `gemini-4-hydrogen`:
 | Stress, about 40 lines per bill | A: one prompt | 6 of 6 | 0 | 0 of 1 |
 | Stress, about 40 lines per bill | B: rules + exclusions | 6 of 6 | 0 | 0 of 1 |
 | Stress, about 40 lines per bill | C: full product | 6 of 6 | 0 | 0 of 1 |
-| Held-out, run once after the freeze | A: one prompt | not complete yet | | |
-| Held-out, run once after the freeze | B: rules + exclusions | not complete yet | | |
-| Held-out, run once after the freeze | C: full product | not complete yet | | |
+| Held-out, run once after the freeze | A: one prompt | 9 of 9 | 0 | 0 of 5 |
+| Held-out, run once after the freeze | B: rules + exclusions | 9 of 9 | 0 | 0 of 5 |
+| Held-out, run once after the freeze | C: full product | 9 of 9 | 0 | 0 of 5 |
 
 Repeatability, without saved answers:
 
