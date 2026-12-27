@@ -28,7 +28,7 @@ CACHE_DIR = ROOT / "cache"
 # The model behind the committed cache, so a fresh clone runs the demo without .env.
 DEFAULT_MODEL = "gemini-4-hydrogen"
 MAX_ATTEMPTS = 4
-TIMEOUT_MS = 300_000
+TIMEOUT_MS = 60_000
 
 load_dotenv(ROOT / ".env")
 _last_call = 0.0
