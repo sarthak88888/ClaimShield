@@ -76,3 +76,11 @@ def test_upload_mode_waits_for_files(monkeypatch):
     app.sidebar.radio[0].set_value("Upload PDFs").run()
     assert not app.exception
     assert "Upload a bill" in app.info[0].value
+
+
+def test_each_policy_quote_shows_its_own_clause(stub_llm):
+    stub_llm("dev-004")
+    app = check("dev-004")
+    captions = [caption.value for caption in app.caption]
+    assert "Policy, clause 3.1 (found in document)" in captions
+    assert "Policy, clause 1.2 (found in document)" in captions

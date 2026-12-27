@@ -12,7 +12,7 @@ from claimshield.llm_client import LLMError, has_key
 from claimshield.pdf_text import NoTextError, UnreadablePdfError
 from claimshield.pdf_view import page_images
 from claimshield.pipeline import POLICY_PDF, ClaimReport, analyse
-from claimshield.schemas import DocumentType, ErrorType, Flag, FlagSource
+from claimshield.schemas import DocumentType, ErrorType, Flag, FlagSource, Policy
 
 CLAIMS_DIR = Path(__file__).parent / "data/dev/claims"
 # Checked in advance, so these run from the cache without a key or a network.
@@ -108,7 +108,18 @@ def run_checks(load, policy_pdf: bytes) -> tuple[ClaimReport, list] | None:
     return None
 
 
-def show_flag(flag: Flag, number: int, run: int) -> None:
+def clause_label(quote: str, policy: Policy) -> str:
+    """The clause that this quote comes from. Empty if it is not in exactly one."""
+    wanted = " ".join(quote.split()).lower()
+    found = [
+        clause.clause_no
+        for clause in policy.clauses
+        if wanted in " ".join(clause.text.split()).lower()
+    ]
+    return f", clause {found[0]}" if len(found) == 1 else ""
+
+
+def show_flag(flag: Flag, number: int, run: int, policy: Policy) -> None:
     with st.container(border=True):
         st.markdown(f"**{number}. {TITLES[flag.error_type]}**")
         level = flag.confidence.value
@@ -120,8 +131,8 @@ def show_flag(flag: Flag, number: int, run: int) -> None:
         st.markdown(f"**Fix:** {plain(flag.fix_action)}")
         for item in flag.evidence:
             place = label(item.document)
-            if item.document is DocumentType.POLICY and flag.clause_no:
-                place += f", clause {flag.clause_no}"
+            if item.document is DocumentType.POLICY:
+                place += clause_label(item.quote, policy)
             status = "found in document" if item.verified else "NOT found in document"
             st.caption(f"{place} ({status})")
             st.code(item.quote, language=None, wrap_lines=True)
@@ -147,7 +158,7 @@ def show_report(report: ClaimReport, received: list, files: dict, run: int) -> N
             st.subheader("No problems found by these checks")
             st.info("This is not an approval. A person still needs to review the claim.")
         for number, flag in enumerate(flags, start=1):
-            show_flag(flag, number, run)
+            show_flag(flag, number, run, report.policy)
         if flags:
             decided = sum(
                 st.session_state.get(f"decision-{run}-{n}") is not None
