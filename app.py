@@ -19,6 +19,15 @@ CLAIMS_DIR = Path(__file__).parent / "data/dev/claims"
 DEMO_CLAIMS = ["dev-022", "dev-001", "dev-004", "dev-008", "dev-003"]
 ALWAYS_SENT = [DocumentType.BILL, DocumentType.DISCHARGE_SUMMARY, DocumentType.POLICY]
 
+# One fixed order, so the order of the clicks never causes a new LLM call.
+EXTRA_DOCUMENTS = [
+    DocumentType.OPERATION_NOTES,
+    DocumentType.HISTOPATHOLOGY_REPORT,
+    DocumentType.LAB_REPORT,
+    DocumentType.PHARMACY_INVOICE,
+    DocumentType.IMAGING_REPORT,
+]
+
 TITLES = {
     ErrorType.AMOUNT_MISMATCH: "Amount mismatch",
     ErrorType.DATE_CONFLICT: "Date conflict",
@@ -64,11 +73,12 @@ def choose_upload():
     bill = st.sidebar.file_uploader("Bill", type="pdf")
     summary = st.sidebar.file_uploader("Discharge summary", type="pdf")
     policy = st.sidebar.file_uploader("Policy (blank = sample policy)", type="pdf")
-    extra = st.sidebar.multiselect(
+    chosen = st.sidebar.multiselect(
         "Other documents in this claim",
-        [d for d in DocumentType if d not in ALWAYS_SENT],
+        EXTRA_DOCUMENTS,
         format_func=label,
     )
+    extra = [document for document in EXTRA_DOCUMENTS if document in chosen]
     if not bill or not summary:
         return None
     files = {
