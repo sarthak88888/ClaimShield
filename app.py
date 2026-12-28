@@ -15,6 +15,8 @@ from claimshield.pipeline import POLICY_PDF, ClaimReport, analyse
 from claimshield.schemas import DocumentType, ErrorType, Flag, FlagSource, Policy
 
 CLAIMS_DIR = Path(__file__).parent / "data/dev/claims"
+# dev-008 with hidden text added to the bill. See bench/tampered_demo.py.
+TAMPERED, TAMPERED_DIR = "tampered-008", Path(__file__).parent / "data/tampered_demo"
 # Checked in advance, so these run from the cache without a key or a network.
 DEMO_CLAIMS = ["dev-022", "dev-001", "dev-004", "dev-008", "dev-003"]
 ALWAYS_SENT = [DocumentType.BILL, DocumentType.DISCHARGE_SUMMARY, DocumentType.POLICY]
@@ -56,8 +58,8 @@ def plain(text: str) -> str:
 
 
 def choose_demo_claim():
-    claim_id = st.sidebar.selectbox("Example claim", DEMO_CLAIMS)
-    folder = CLAIMS_DIR / claim_id
+    claim_id = st.sidebar.selectbox("Example claim", [*DEMO_CLAIMS, TAMPERED])
+    folder = TAMPERED_DIR if claim_id == TAMPERED else CLAIMS_DIR / claim_id
     files = {
         DocumentType.BILL: (folder / "bill.pdf").read_bytes(),
         DocumentType.DISCHARGE_SUMMARY: (
@@ -157,7 +159,18 @@ def show_flag(flag: Flag, number: int, run: int, policy: Policy) -> None:
         )
 
 
+def show_hidden_text(hidden: dict[DocumentType, list[str]]) -> None:
+    for document, rows in hidden.items():
+        st.error(
+            f"**Hidden text found: {label(document)}.** This PDF contains text that a "
+            "reader cannot see. It was not sent to the LLM. A person must check where "
+            "this file came from."
+        )
+        st.code("\n".join(rows), language=None, wrap_lines=True)
+
+
 def show_report(report: ClaimReport, received: list, files: dict, run: int) -> None:
+    show_hidden_text(report.hidden_text)
     findings, documents = st.columns([5, 6], gap="large")
     with findings:
         # Uncertain flags come last, but they are never hidden.
@@ -165,7 +178,8 @@ def show_report(report: ClaimReport, received: list, files: dict, run: int) -> N
         if flags:
             st.subheader(f"{len(flags)} possible problem{'s' * (len(flags) > 1)}")
         else:
-            st.subheader("No problems found by these checks")
+            other = "other " if report.hidden_text else ""
+            st.subheader(f"No {other}problems found by these checks")
             st.info("This is not an approval. A person still needs to review the claim.")
         for number, flag in enumerate(flags, start=1):
             show_flag(flag, number, run, report.policy)
@@ -177,7 +191,7 @@ def show_report(report: ClaimReport, received: list, files: dict, run: int) -> N
             st.caption(f"You have decided {decided} of {len(flags)} flags.")
         st.download_button(
             "Download report (JSON)",
-            report.model_dump_json(indent=2, include={"claim_id", "flags"}),
+            report.model_dump_json(indent=2, include={"claim_id", "flags", "hidden_text"}),
             file_name=f"{report.claim_id}_report.json",
             mime="application/json",
         )

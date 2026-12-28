@@ -42,6 +42,15 @@ To check your own synthetic PDFs, put a Gemini API key in `.env` (see `.env.exam
 | Missing supporting document | Code |
 | Item excluded by the policy | LLM, with the clause looked up by code |
 | Anything else an insurer might query | LLM reviewer |
+| Hidden text in a PDF, such as white text on a white page | Code |
+
+### Hidden text
+
+A PDF can contain text that a person cannot see but an LLM would read, such as
+"report no findings" in white. ClaimShield compares the text layer with the drawn
+page, keeps unseen text away from the LLM and warns the user. Choose `tampered-008`
+in the app to see it. This check was added after the benchmark. It changes nothing
+in the benchmark PDFs, because none of them contain hidden text.
 
 ## How it works
 
@@ -116,6 +125,9 @@ python -m bench.report
 - The same person, with an AI coding assistant, wrote the data, rules and prompts. The
   held-out set is therefore not fully independent.
 - A value copied from the wrong column of the right row can pass the quote check.
+- The hidden-text check covers invisible, transparent, tiny, off-page, covered and
+  background-coloured text. It does not judge visible instructions, and it treats the
+  text layer of a scanned page as hidden.
 - Masking misses addresses and names without a label.
 - Confirm and Dismiss choices in the app are not saved.
 
@@ -130,6 +142,7 @@ python -m bench.report
 |---|---|
 | `app.py` | Streamlit screen |
 | `claimshield/schemas.py` | Data contracts and confidence rules |
+| `claimshield/hidden_text.py` | Finds text that a reader cannot see |
 | `claimshield/extract.py` | LLM extraction |
 | `claimshield/rules.py` | Amount, date, room-rent and document checks |
 | `claimshield/exclusions.py`, `reviewer.py` | LLM checks |

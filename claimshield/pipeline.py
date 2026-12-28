@@ -6,7 +6,7 @@ from pydantic import BaseModel
 
 from claimshield.exclusions import check_exclusions
 from claimshield.extract import ClaimDocuments, ClaimInput, extract_claim
-from claimshield.pdf_text import extract_text
+from claimshield.pdf_text import read_pdf
 from claimshield.policy import POLICY_PATH, interpret_policy
 from claimshield.reviewer import review
 from claimshield.rules import run_rules
@@ -21,6 +21,7 @@ class ClaimReport(BaseModel):
     documents: ClaimDocuments
     policy: Policy
     flags: list[Flag]
+    hidden_text: dict[DocumentType, list[str]] = {}
 
 
 def analyse(
@@ -29,7 +30,10 @@ def analyse(
     with_reviewer: bool = True,
 ) -> ClaimReport:
     """Any LLM failure raises LLMError: a half-checked claim must not look clean."""
-    policy_text = extract_text(policy_pdf)
+    policy_text, policy_hidden = read_pdf(policy_pdf)
+    hidden = dict(claim.hidden_text)
+    if policy_hidden:
+        hidden[DocumentType.POLICY] = policy_hidden
     policy = interpret_policy(policy_text)
     documents = extract_claim(claim)
     flags = [
@@ -49,4 +53,5 @@ def analyse(
         documents=documents,
         policy=policy,
         flags=[verify_flag(flag, texts) for flag in flags],
+        hidden_text=hidden,
     )

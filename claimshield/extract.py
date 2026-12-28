@@ -1,13 +1,13 @@
 """Reads one claim's bill and discharge summary into the schema with one LLM call."""
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from pydantic import BaseModel
 
 from claimshield.llm_client import generate
-from claimshield.pdf_text import extract_text
+from claimshield.pdf_text import read_pdf
 from claimshield.redact import mask
 from claimshield.schemas import Bill, DischargeSummary, DocumentType
 
@@ -22,6 +22,8 @@ class ClaimInput:
     claim_id: str
     texts: dict[DocumentType, str]  # already masked; quotes are checked against this
     documents_received: list[DocumentType]
+    # Never sent to the LLM. Shown to the user as a warning.
+    hidden_text: dict[DocumentType, list[str]] = field(default_factory=dict)
 
 
 _PROMPT = """You copy two hospital documents into a fixed schema.
@@ -65,13 +67,20 @@ def make_claim(
     documents_received: list[DocumentType],
 ) -> ClaimInput:
     """Extract and mask. Masking happens here, before anything else sees the text."""
+    bill_text, bill_hidden = read_pdf(bill)
+    summary_text, summary_hidden = read_pdf(summary)
+    hidden = {
+        DocumentType.BILL: bill_hidden,
+        DocumentType.DISCHARGE_SUMMARY: summary_hidden,
+    }
     return ClaimInput(
         claim_id=claim_id,
         texts={
-            DocumentType.BILL: mask(extract_text(bill)),
-            DocumentType.DISCHARGE_SUMMARY: mask(extract_text(summary)),
+            DocumentType.BILL: mask(bill_text),
+            DocumentType.DISCHARGE_SUMMARY: mask(summary_text),
         },
         documents_received=documents_received,
+        hidden_text={name: rows for name, rows in hidden.items() if rows},
     )
 
 

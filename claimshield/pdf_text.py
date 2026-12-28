@@ -5,6 +5,8 @@ from pathlib import Path
 
 import pymupdf
 
+from claimshield.hidden_text import split_words
+
 ROW_TOLERANCE = 3.0  # points; words this close vertically share a row
 
 
@@ -22,9 +24,13 @@ def squash(text: str) -> str:
 
 
 def page_rows(page: pymupdf.Page) -> list[tuple[str, pymupdf.Rect]]:
-    """Each printed row as (text, area on the page), top to bottom."""
+    """Each printed row as (text, area on the page), top to bottom. Visible text only."""
+    return _rows(split_words(page)[0])
+
+
+def _rows(words: list[tuple]) -> list[tuple[str, pymupdf.Rect]]:
     # Table cells come out as separate blocks, so rebuild rows from positions.
-    words = sorted(page.get_text("words"), key=lambda w: (w[3], w[0]))
+    words = sorted(words, key=lambda w: (w[3], w[0]))
     rows: list[list[tuple]] = []
     for word in words:
         if rows and abs(word[3] - rows[-1][0][3]) <= ROW_TOLERANCE:
@@ -42,7 +48,12 @@ def page_rows(page: pymupdf.Page) -> list[tuple[str, pymupdf.Rect]]:
 
 
 def extract_text(source: Path | bytes) -> str:
-    """Read a PDF from a path or from uploaded bytes."""
+    """The text a reader can see, from a path or from uploaded bytes."""
+    return read_pdf(source)[0]
+
+
+def read_pdf(source: Path | bytes) -> tuple[str, list[str]]:
+    """The visible text, and the rows of text that a reader cannot see."""
     try:
         if isinstance(source, bytes):
             document = pymupdf.open(stream=source, filetype="pdf")
@@ -53,7 +64,9 @@ def extract_text(source: Path | bytes) -> str:
     with document:
         if document.needs_pass:
             raise UnreadablePdfError("the PDF is password-protected")
-        text = "\n".join(row for page in document for row, _ in page_rows(page))
+        words = [split_words(page) for page in document]
+    text = "\n".join(row for visible, _ in words for row, _ in _rows(visible))
+    hidden = [row for _, unseen in words for row, _ in _rows(unseen)]
     if not text.strip():
         raise NoTextError("no text layer found; scanned PDFs are not supported")
-    return text
+    return text, hidden
