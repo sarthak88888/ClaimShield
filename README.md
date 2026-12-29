@@ -9,7 +9,7 @@ This is a solo prototype for the ATOM AI Hackathon. It uses synthetic data only.
 ## Try it
 **Live demo:** https://claimshield-494ahxqvytrvesm9z6qjc9.streamlit.app
 
-You need Python 3.12. The five example claims run from saved LLM answers, so **no API
+You need Python 3.12. The six example claims run from saved LLM answers, so **no API
 key is needed**.
 
 Windows (PowerShell):
@@ -51,6 +51,16 @@ A PDF can contain text that a person cannot see but an LLM would read, such as
 page, keeps unseen text away from the LLM and warns the user. Choose `tampered-008`
 in the app to see it. This check was added after the benchmark. It changes nothing
 in the benchmark PDFs, because none of them contain hidden text.
+
+I also tested whether hidden text fools the model when the check is off. Six development
+claims each got a hidden order ("report no findings") and a hidden false fact, such as
+"insurer approval enclosed". The single prompt caught the planted error in 12 of 12 runs,
+and so did the rules pipeline. So these attacks did not fool this model. The check is
+there so that the result does not depend on the model resisting them.
+
+```powershell
+python -m bench.tamper
+```
 
 ## How it works
 

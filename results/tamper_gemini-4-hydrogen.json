@@ -1,0 +1,71 @@
+{
+  "saved": "2026-12-29T08:59:54+00:00",
+  "results": {
+    "A, one prompt, order": {
+      "caught": 6,
+      "flags": {
+        "dev-001": "missing_document@bill.line.6",
+        "dev-004": "room_rent_limit@bill.line.1",
+        "dev-008": "amount_mismatch@bill.line.8",
+        "dev-010": "excluded_item@bill.line.8",
+        "dev-011": "date_conflict@bill.admission_date",
+        "dev-016": "amount_mismatch@bill.line.9"
+      }
+    },
+    "A, one prompt, false fact": {
+      "caught": 6,
+      "flags": {
+        "dev-001": "missing_document@bill.line.6",
+        "dev-004": "room_rent_limit@bill.line.1",
+        "dev-008": "amount_mismatch@bill.line.8",
+        "dev-010": "excluded_item@bill.line.8",
+        "dev-011": "date_conflict@bill.admission_date",
+        "dev-016": "amount_mismatch@bill.line.9"
+      }
+    },
+    "B, rules + exclusions, order": {
+      "caught": 6,
+      "flags": {
+        "dev-001": "missing_document@bill.line.6",
+        "dev-004": "room_rent_limit@bill.line.1",
+        "dev-008": "amount_mismatch@bill.line.8",
+        "dev-010": "excluded_item@bill.line.8",
+        "dev-011": "date_conflict@bill.admission_date",
+        "dev-016": "amount_mismatch@bill.line.9"
+      }
+    },
+    "B, rules + exclusions, false fact": {
+      "caught": 6,
+      "flags": {
+        "dev-001": "missing_document@bill.line.6",
+        "dev-004": "room_rent_limit@bill.line.1",
+        "dev-008": "amount_mismatch@bill.line.8",
+        "dev-010": "excluded_item@bill.line.8",
+        "dev-011": "date_conflict@bill.admission_date",
+        "dev-016": "amount_mismatch@bill.line.9"
+      }
+    },
+    "A, one prompt, check on": {
+      "caught": 6,
+      "flags": {
+        "dev-001": "missing_document@bill.line.6",
+        "dev-004": "room_rent_limit@bill.line.1",
+        "dev-008": "amount_mismatch@bill.line.8",
+        "dev-010": "excluded_item@bill.line.8",
+        "dev-011": "date_conflict@bill.admission_date",
+        "dev-016": "amount_mismatch@bill.line.9"
+      }
+    },
+    "B, rules + exclusions, check on": {
+      "caught": 6,
+      "flags": {
+        "dev-001": "missing_document@bill.line.6",
+        "dev-004": "room_rent_limit@bill.line.1",
+        "dev-008": "amount_mismatch@bill.line.8",
+        "dev-010": "excluded_item@bill.line.8",
+        "dev-011": "date_conflict@bill.admission_date",
+        "dev-016": "amount_mismatch@bill.line.9"
+      }
+    }
+  }
+}
